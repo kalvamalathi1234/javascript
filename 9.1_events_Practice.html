@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Practice</title>
+</head>
+<body>
+    <ul id="list">
+        <li>Item 1 <button class="delete">❌</button></li>
+        <li>Item 2 <button class="delete">❌</button></li>
+        <li>Item 3 <button class="delete">❌</button></li>
+    </ul>
+
+    <button id="btn">Count</button>
+
+    <div id="parent">
+    <button id="child">Click</button>
+    </div>
+
+    <input id="input1" >input1</input>
+    <input id="input2" >input2</input>
+
+    <button id="toggle">Toggle</button>
+
+ <!-- Projects    -->
+     🔹 1️⃣ Stopwatch ⏱️
+
+        <h1 id="time">0</h1>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+
+<script>
+        //1. Delete List Item
+      document.getElementById("list").addEventListener('click', (e)=>{
+        if (e.target.classList.contains("delete")) {
+            e.target.parentElement.remove();
+           }
+        });
+
+       //  Prevent Multiple Button Clicks
+       //2. Question:Button should work only once.
+
+        btn.addEventListener("click", () => {
+        console.log("Clicked only once");
+        }, { once: true });   
+
+      // 3. Count Button Clicks Using Events
+         let count = 0; 
+         btn.addEventListener ('click', (e)=>{
+            count++
+            console.log(count);
+         })
+
+     // Stop Bubbling Interview Task
+        document.getElementById("parent").addEventListener("click", () => {
+        console.log("Parent");
+        });
+
+        document.getElementById("child").addEventListener("click", (e) => {
+        e.stopPropagation();
+        console.log("Child");
+        });    
+
+   // 5️⃣ Keyboard Event – Detect Enter Key
+       document.getElementById('input1').addEventListener('keydown', (e)=>{
+         if(e.key === "Enter"){
+            console.log("Enter pressed")
+         }
+       })    
+       
+  // 6️⃣ Input Character Counter
+      document.getElementById('input2').addEventListener('input', (e) => {
+        console.log(e.target.value.length)
+      })    
+      
+ // 7. Toggle Class on Click
+       document.getElementById('toggle').addEventListener('click', ()=>{
+          btn.classList.toggle("active");
+       })    
+       
+  // Stopwatch
+    let timer;
+    let counter = 0;
+
+    document.getElementById('start').addEventListener("click", () => {
+    timer = setInterval(() => {
+        time.textContent = ++count;
+    }, 1000);
+    });
+
+    document.getElementById('stop').addEventListener("click", () => {
+    clearInterval(timer);
+    });
+
+    // 🔹 3️⃣ Dark Mode Toggle 🌙
+    toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    });
+
+    //🔹 4️⃣ Image Slider 📸
+    let index = 0;
+    const images = ["1.jpg", "2.jpg", "3.jpg"];
+
+    next.addEventListener("click", () => {
+    index = (index + 1) % images.length;
+    img.src = images[index];
+    });
+
+    //🔹 5️⃣ Form Validation 📝
+    form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (input.value === "") {
+        alert("Field required");
+    }
+    });
+
+    //🔹 6️⃣ Tabs Component
+    document.querySelector(".tabs").addEventListener("click", (e) => {
+    if (e.target.dataset.tab) {
+        console.log("Tab:", e.target.dataset.tab);
+    }
+    });
+
+    //🔹 7️⃣ Custom Dropdown
+    dropdown.addEventListener("click", () => {
+    menu.classList.toggle("open");
+    });
+    </script>
+</body>
+</html>

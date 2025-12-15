@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set</title>
+</head>
+<body>
+    <h2>Set :</h2>
+    <ul>
+        <li>A Set is a special collection in JavaScript that stores unique values only</li>
+        <pre>
+            ✔ No duplicates
+            ✔ Values are automatically unique
+            ✔ Insertion order is kept
+            ✔ Faster for searching than arrays
+        </pre>
+        <li>
+            new operator ni use chesi,set ane construction function dwara create Set.
+        </li>
+        <li> Syntax : let mySet = new Set();</li><pre> "S" should be Capital</pre>
+
+        <li> Values adding to a set: </li>
+        <li>mySet.add(10)</li>
+        <li>mySet.add(20)</li>
+        <li>mySet.add(10)</li> 
+
+        <li> Check if a value exists: mySet.has(20);  </li>
+    
+        <li>Values deleting in a Set : mySet.delete(20);</li>
+        <li>Loop : for(let ch of array)</li>
+
+        <li>Set Size ki:  console.log(mySet.size);</li>
+        <li>Array lo duplicates ni find cheseki: let unique = [...new set(array)];</li>
+
+        <li>How to check if key exists?  => "age" in obj
+
+           15. How to delete a property? => delete obj.name;</li>
+
+        <li> How to merge objects?
+            { ...obj1, ...obj2 }
+         </li>   
+
+         <li> Why do objects not allow duplicate keys?  => Key must be unique.</li>
+    </ul>
+    <script>
+          let mySet = new Set();
+          mySet.add(10);  // adding value to a set
+          mySet.add(10);
+          mySet.add(20);
+          mySet.add(30);
+          console.log(mySet);
+
+          let exists = mySet.has(30);  // value exist in the set or not checking
+          console.log(exists);
+
+          let del =  mySet.delete(10);  // delete the value in set
+          console.log(del);
+          console.log(mySet);
+
+          // Loop
+          let set = [10,20,30,40];
+          for(let v of set){
+            console.log(v)
+          }
+        // Set size ki
+        let set2 = [10,10,20,30,20,30];
+         let size = set2.size
+        console.log(size)
+
+    // -------------- Coding Practices --------------------
+    
+    // 1.Remove duplicates from an array
+        let array = [10,10,20,30,20,30];
+        let unique = [...new Set(array)];
+        console.log(unique);
+
+        function removeDuplicates(str) {
+        return [...new Set(str)].join("");
+        }
+        console.log(removeDuplicates("aabbccddeeff"))
+
+    
+   // 2.  Check if a string has all unique characters
+        function uniques(str){
+            return new Set(str).size === str.length;
+        }
+        console.log(uniques("hello"));
+
+   //2. Find common elements (intersection)
+        let a=[20,50,30,80]
+        let b = [10,50,80]
+        let setB = new Set(b)
+        let common = a.filter(x => setB.has(x));
+        console.log(common)
+
+        function intersection(a, b) {
+            return [...new Set(a)].filter(x => new Set(b).has(x));
+            }
+            console.log(intersection([1,2,3,4], [3,4,5]));
+
+   // 3.Find elements present in A but not in B
+        let nonCommon = a.filter(x=> !setB.has(x));
+        console.log(nonCommon)
+
+        function difference(a, b) {
+            let setB = new Set(b);
+            return [...new Set(a)].filter(x => !setB.has(x));
+            }
+   // 3. Count unique words in a sentence
+        let sentence = "apple mango apple banana mango";
+        let words = sentence.split(" ")
+
+        let uniq = new Set(words);
+        console.log(uniq)
+
+        const uniqueWords = sentence => [...new Set(sentence.split(" "))];
+
+    // 4. Convert Set to Array
+        let s = new Set([10,20,30])
+        let arrayConvert = [...s];
+        console.log(arrayConvert)
+
+        function setToArray(s){
+            return [...s]
+        }
+        console.log(setToArray(s))
+
+        // 5. Array to Set convert
+        let ar = [50,50,60,70,80];
+        let st = new Set(ar)
+        let finalArr = [...st]
+        console.log(finalArr)
+
+        function arrayToSet(ar){
+            return [...new Set(ar)]
+        }
+        console.log(arrayToSet(ar))
+
+    //5. Compare two strings if they have same characters
+        function sameChars(a, b) {
+            return new Set(a).size === new Set(b).size;
+        }
+        console.log(sameChars("hello", "world"));
+
+    // 6. Remove duplicates without using Set (logic practice)
+        let numbers = [1,2,2,3,4];
+        let uniquess = []
+        for(n of numbers){
+        if(!uniquess.includes(n)){
+            uniquess.push(n)
+        }
+        }
+        console.log(uniquess)
+
+     // Check if two strings are anagrams using Set
+        function isAnagram(a, b) {
+        return [...a].sort().join("") === [...b].sort().join("");
+        }   
+
+     // Union of arrays
+        const union = (a, b) => [...new Set([...a, ...b])];   
+    </script>
+</body>
+</html>

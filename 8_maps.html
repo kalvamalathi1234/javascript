@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map</title>
+</head>
+<body>
+    <h2>Map:</h2>
+    <p>Map is a built-in data structure introduced in ES6 that stores key/value pairs, just like objects.
+        But unlike objects, a Map is ordered, iterable, and allows any type of key.
+    </p>
+
+    <pre>
+        Feature	                 Object	                        Map
+        Key types	                 Only strings & symbols      	Any type (object, array, function, number)
+        Maintains insertion order	❌ No	                       ✅ Yes
+        Iteration	                Hard (need Object.keys)	         Easy (map.forEach, map.entries)
+        Performance	                Slower for large datasets	     Faster for frequent additions/removals
+        Size	                    No direct property	             ✔ map.size
+    </pre>
+
+    <pre>2.Map methods :
+          1. set(key, value) -> Adds/updates value.
+          2. get(key) -> Fetches a value.
+          3. has(key) -> Check if a key exists.
+          4. delete(key)
+          5. clear()
+          6. size
+    </pre>
+ 
+     <h3>
+        🔥 4. Iterating a Map -> Using for...of
+                              -> Using forEach 
+     </h3>
+     <pre>
+        🔥 5. Convert Map to Array =>
+             ✔ Entries → Array
+            const arr = [...map];
+
+            ✔ Keys → Array
+            const keys = [...map.keys()];
+
+            ✔ Values → Array
+            const values = [...map.values()];
+     </pre>
+
+     <pre>
+        🔥 6. Convert Array → Map
+                const arr = [ ["name", "Ram"], ["age", 20]  ];
+                const map = new Map(arr);
+     </pre>
+    <script>
+      const map = new map();
+      map.set("name", "Malathi")
+      map.set("age", 28)
+      map.set(true, "Active")
+      console.log(map)
+
+//********* Important Map Methods *******
+    // 1. set(key, value) - Adds/updates value.
+
+    // 2. get(key) -> Fetches a value.
+        console.log(map.get("name")); // Malathi
+
+    // 3. has(key) -> Check if a key exists.  
+        console.log(map.has("age")) 
+        
+    //4. delete(key)
+        console.log(map.delete("age"))     
+
+    // 6. size
+        console.log(map.size);   
+
+    // 5. clear()
+        console.log(map.clear())  
+        
+// 🔥 4. Iterating a Map -> Using for...of
+     for(let [key, value] of map){
+       console.log(key, value)
+     }   
+     
+     // Using forEach     
+     map.foreach((key, value) => console.log(key, value));
+
+// 🔥 5. convert map to array
+   const arr = [...map]; 
+   // keys -> Array
+   const keys = [...map.keys()]; 
+   // values -> Array
+   const values = [...map.values()];  
+   
+// 🔥 6. Convert Array → Map  
+     const arr1 = [ ["name", "Ram"], ["age", 20]  ];
+     const map2 = new Map(arr1); 
+
+// 7. Using Objects as Keys (Very Important)
+     //This is the most powerful Map feature:
+
+    const user = { id: 1 };
+    const map3 = new Map();
+    map3.set(user, "Active User");
+    console.log(map3.get(user)); // Active User
+
+// Objects work as unique keys.
+// This is impossible in normal objects.
+
+// 🔥 8. Nested Maps 
+    const students = new Map();
+    students.set(1, new Map([
+    ["name", "Ram"],
+    ["age", 22]
+    ]));
+// 🔥 9. When NOT to Use Map
+// ❌ When the data is static (e.g., config object)
+// ❌ When you don't need key ordering
+// ❌ When keys are always strings    
+
+
+//  ********  . Map Coding Practices (Interview Level) **********
+
+var birthYears = [1997, 1998, 1999, 2000, 2001, 2002, 20003]
+  var ages = birthYears.map(function(ele, index, arr){
+    ages = 2025-ele;
+    return ages
+  })
+  console.log(ages)
+// 
+const studentss = [
+  { name: "Ram", score: 85 },
+  { name: "John", score: 70 },
+  { name: "Sam", score: 90 }
+];
+const toppers = studentss
+  .filter(s => s.score > 80)
+  .map(s => s.name);
+
+console.log(toppers);
+
+// 
+const userss = [
+  { name: "Ram", role: "admin" },
+  { name: "Sam", role: "user" },
+  { name: "John", role: "admin" }
+];
+const result = userss.reduce((acc, user) => {
+  acc[user.role] = (acc[user.role] || 0) + 1;
+  return acc;
+}, {});
+
+console.log(result);
+//
+const products = [
+  { name: "Laptop", price: 50000, inStock: true },
+  { name: "Phone", price: 20000, inStock: false },
+  { name: "Tablet", price: 15000, inStock: true }
+];
+const total = products
+  .filter(p => p.inStock)
+  .map(p => p.price)
+  .reduce((sum, price) => sum + price, 0);
+
+console.log(total);
+// 
+   const employees = [
+  { name: "Ram", dept: "IT", salary: 50000 },
+  { name: "Sam", dept: "HR", salary: 30000 },
+  { name: "John", dept: "IT", salary: 60000 }
+];
+   const totalSalary = employees
+  .filter(emp => emp.dept === "IT")
+  .map(emp => emp.salary)
+  .reduce((sum, sal) => sum + sal, 0);
+
+console.log(totalSalary);
+  // ✅ Practice 1: Count frequency of items using Map
+function countFrequency(arr) {
+  const map = new Map();
+
+  for (let item of arr) {
+    map.set(item, (map.get(item) || 0) + 1);
+  }
+
+  return map;
+}
+
+console.log(countFrequency([1, 2, 2, 3, 3, 3]));  // Output: Map(3) {1 → 1, 2 → 2, 3 → 3}
+
+// ✅ Practice 2: Find first non-repeating character
+function firstUnique(str) {
+  const map = new Map();
+
+  for (let char of str) {
+    map.set(char, (map.get(char) || 0) + 1);
+  }
+
+  for (let [char, count] of map) {
+    if (count === 1) return char;
+  }
+}
+
+console.log(firstUnique("aabbcddee")); // c
+
+// ✅ Practice 3: Group objects by property
+function groupBy(data, key) {
+  const map = new Map();
+
+  for (let item of data) {
+    const group = item[key];
+    if (!map.has(group)) map.set(group, []);
+    map.get(group).push(item);
+  }
+
+  return map;
+}
+
+const users = [
+  { name: "Ram", role: "admin" },
+  { name: "John", role: "user" },
+  { name: "Sam", role: "admin" }
+];
+
+console.log(groupBy(users, "role"));
+
+//✅ Practice 5: Convert object → Map and map → object
+// Object → Map
+const obj = { a: 1, b: 2 };
+const map4 = new Map(Object.entries(obj));
+
+//Map → Object
+const obj2 = Object.fromEntries(map4);
+    </script>
+</body>
+</html>

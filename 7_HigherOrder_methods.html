@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+      <h2>HigherOrder Methods:- </h2>  
+        forEach() :- looping
+        map() :- transform
+        filter() :- select
+        reduce() :- accumulate
+        find() :- return first match
+        some() / every()
+        sort()
+        flat() / flatMap()
+    </pre>
+
+    <pre>
+        Higher-order methods are functions that:
+        ✔ accept another function as an argument (callback)
+        ✔ return a new value (array, boolean, single value, etc.)
+        ✔ are used for clean + readable array operations
+    </pre>
+    
+    <pre>
+        1️⃣ forEach() – Looping
+        ✔ Purpose: Loop through each element
+        ✔ Returns: Nothing (undefined)
+        ✔ Use case: When you only want to run a task, NOT return a new array.
+
+        const arr = [10, 20, 30];
+        arr.forEach((num) => {
+        console.log(num);
+        });
+
+        2️⃣ map() – Transform
+        ✔ Purpose: Transform each element → return new array
+        ✔ Returns: New array (same length)
+
+        const nums = [1, 2, 3];
+        const doubled = nums.map(n => n * 2);
+        console.log(doubled); // [2, 4, 6]
+
+        3️⃣ filter() – Select
+        ✔ Purpose: Select elements that satisfy a condition
+        ✔ Returns: New array (can be smaller or empty)
+
+        const nums = [5, 10, 15, 20];
+        const above10 = nums.filter(n => n > 10);
+        console.log(above10); // [15, 20]
+
+        4️⃣ reduce() – Accumulate (means kudabetti)
+        ✔ Purpose: Reduce array → single value
+        ✔ Returns: A single output (number, object, array, anything)
+        ✔ Examples: sum, average, max, min, grouping
+
+        const nums = [1, 2, 3, 4];
+        const sum = nums.reduce((acc, curr) => acc + curr, 0);
+        console.log(sum); // 10
+
+        5️⃣ find() – Get First Match
+        ✔ Purpose: Returns the FIRST element that matches condition
+        ✔ Returns: Single element OR undefined
+        const users = [
+        { id: 1, name: "Ram" },
+        { id: 2, name: "Charan" }
+        ];
+
+        const user = users.find(u => u.id === 2);
+
+        console.log(user); // { id: 2, name: "Charan" }
+
+        6️⃣ some() – At least one match?
+        ✔ Purpose: Checks if at least one element meets condition
+        ✔ Returns: true/false
+        const arr = [2, 4, 6];
+        console.log(arr.some(n => n > 5)); // true
+
+        7️⃣ every() – All match?
+        ✔ Purpose: Checks if all elements meet condition
+        ✔ Returns: true/false
+        console.log(arr.every(n => n % 2 === 0)); // true
+
+        8️⃣ sort() – Sorting
+        ✔ Purpose: Sorts array in-place
+        ✔ Warning: Mutates original array
+        Default (string ASCII sorting)
+        ["banana", "apple", "zebra"].sort();
+        // ["apple", "banana", "zebra"]
+
+        Sorting numbers (must provide compare function)
+        const nums = [5, 20, 2];
+
+        nums.sort((a, b) => a - b); // ascending
+        console.log(nums);          // [2, 5, 20]
+
+        9️⃣ flat() – Flatten Nested Arrays
+        ✔ Purpose: Remove nested levels
+        ✔ Returns: New flattened array
+        const arr = [1, [2, [3, [4]]]];
+
+        console.log(arr.flat(1)); // [1, 2, [3, [4]]]
+        console.log(arr.flat(2)); // [1, 2, 3, [4]]
+        console.log(arr.flat(Infinity)); // [1,2,3,4]
+
+        🔟 flatMap() – map() + flat() (1 level)
+        ✔ Purpose: Map each item → then flatten ONE LEVEL
+        ✔ Used for: splitting strings, expanding data, removing nested arrays
+        const arr = ["hello", "world"];
+
+        const result = arr.flatMap(word => word.split(""));
+
+        console.log(result);
+        // ["h","e","l","l","o","w","o","r","l","d"]
+
+        🧠 Quick Summary Table
+        Method	Purpose	Returns
+        forEach()	Loop through array	undefined
+        map()	Transform values	new array
+        filter()	Select items	new array
+        reduce()	Accumulate	single value
+        find()	First match	element / undefined
+        some()	At least one match?	boolean
+        every()	All match?	boolean
+        sort()	Sort items	same mutated array
+        flat()	Remove nesting	new array
+        flatMap()	map + flatten	new array
+    </pre>
+
+    <script>
+    // 1. foreach => only looping purpose, not return nothing(undefined) 
+        const arr = [10, 20, 30];
+        arr.forEach((num) => {
+        console.log(num);
+        }); 
+        
+    // 2. map() => transforms each elements  and return new array with the same length
+        const nums = [1, 2, 3];
+        const doubled = nums.map(n => n * 2);
+        console.log(doubled); // [2, 4, 6]
+
+    // 3. filter() => selected the elements which will satisfy the condition and return same length or smaller, even nothing also
+        const arr1 = [10, 11, 12, 13, 14];
+        const divisable2 = arr1.filter(n=> n%2 === 0);
+        console.log(divisable2);
+
+    // reduce() => accumalated(kudabettu) means reduce an array to single value, ex: min, max, sum,avg etc
+       const arr2=[10,20,30,40]
+       const sum = arr2.reduce((accumulator, current)=> accumulator+current, 0);  
+       // 0 is the initial value of index means Because we are adding numbers, so we need the starting value to be a number. sum = 0
+       // , current represents each element in the array and accumulator stores the sum
+       console.log(sum);
+       const max = arr2.reduce((accumulator, current)=> Math.max(accumulator, current), -Infinity)
+       console.log(max);
+        const mix = arr2.reduce((acc, curr)=> Math.min(acc, curr), Infinity)
+       console.log(mix);
+
+    // find() => findes the 1st element matches the condition in array and retun single element or undefined
+       const num = [5,6,7,8,9];
+       const divBy3 = num.find((n => n%3 === 0));
+       console.log(divBy3) 
+       
+       const users = [
+        { id: 1, name: "Ram" },
+        { id: 2, name: "Charan" }
+        ];
+
+        const user = users.find(u => u.id === 2);
+        console.log(user); // { id: 2, name: "Charan" }
+
+    // some() => check atleast one element match the conditon and return true or false
+        const arr3 = [2, 4, 6];
+        console.log(arr3.some(n => n > 5)); // true
+
+    // every() – All match -> Checks if all elements meet condition and Returns: true/false
+        console.log(arr3.every(n => n % 2 === 0)); // true    
+
+    // sort() – Sorting - Mutates original array -> Default (string ASCII sorting)
+       let order = ["banana", "apple", "zebra"].sort();
+      console.log(order)  // ["apple", "banana", "zebra"]   
+        
+        let n =[40,20,10,50].sort((a, b) => a - b); // ascending
+        console.log(n);          // [2, 5, 20]
+
+    // flatMap() – map() + flat() (1 level) - Purpose: Map each item → then flatten ONE LEVEL - Used for: splitting strings, expanding data, removing nested arrays
+        const arr4 = ["hello", "world"];
+        const result = arr4.flatMap(word => word.split(""));
+        console.log(result);
+        // ["h","e","l","l","o","w","o","r","l","d"]    
+
+
+ // =========== Coding practice ===================
+ 
+ // 1. Remove duplicates using filter
+          let num2 = [1, 2, 3, 2, 4, 1];
+          let unique = num2.filter( (item,index)=> num2.indexOf(item === index));
+          console.log(unique);
+
+// 2. Task : Find the most expensive product using reduce()
+
+        const items = [
+        {name: "Phone", price: 20000},
+        {name: "Laptop", price: 60000},
+        {name: "Watch", price: 5000}
+        ];   
+        
+        const mostExpensive = items.reduce((max, item) =>
+          item.price > max.price ? item : max
+        );
+        console.log(mostExpensive);
+        // {name: "Laptop", price: 60000}
+
+        // max → first item by default ({name: "Phone", price: 20000})
+        // item → starts from second item (Laptop)
+        // ➤ Step 2 — Compare current item with max
+        // Is Laptop.price (60000) > Phone.price (20000)?  YES
+        // → max becomes Laptop
+        // ➤ Step 3 — Compare next item
+        // Now max = Laptop
+        // Is Watch.price (5000) > Laptop.price (60000)?  NO
+        // → max stays Laptop
+
+// 3. Convert array → object using reduce()
+        const arr5 = ["ram", "charan", "sankar"];
+        const results = arr5.reduce((obj, curr, index) => { obj[index] = curr; return obj;}, {});  // Initial value (the second argument)Because we are adding numbers, so we need the starting value to be a number.
+        console.log(results); // {0: "ram", 1: "charan", 2: "sankar"}      
+
+        // {} → an empty object (because you gave {} as the second argument of reduce).
+        // ✔ reduce() starts looping
+        // Iteration 1
+
+        // obj = {}
+        // curr = "ram"
+        // index = 0
+
+        // Operation: obj[0] = "ram";
+        // Now: obj = {0: "ram"}
+
+// 4. Task : Sort students by marks (descending)
+        const students = [
+        {name: "Ram", marks: 80},
+        {name: "Sankar", marks: 95},
+        {name: "Charan", marks: 40}
+        ]     
+
+        let sorted = students.sort((a, b) => b.marks - a.marks);  // small nundi kavalante a-b, reverse big to small b-a
+        console.log(sorted);
+
+// 5. Total salary of empployees
+        const employees = [
+        {emp: "A", salary: 30000},
+        {emp: "B", salary: 40000},
+        {emp: "C", salary: 50000}
+        ];
+
+        let totalSal = employees.reduce((sum, e)=> sum + e.salary, 0)
+        // Initial value (the second argument) 0 ,Because we are adding numbers, so we need the starting value to be a number.
+        // sum = 0 ,2nd sum = 0 + 30000  = 30000
+        console.log(totalSal);
+
+// 6. find whose namestarts with S
+        const names = ["Ram", "Sankar", "Ravi", "Preeti"];
+        const startsWithR  = names.find(name => name.startsWith("S") );
+        console.log(startsWithR);
+
+// 7.check if all prices above  100
+        const prices = [120, 200, 150, 99];
+        const allAbove100 = prices.every(p => p > 100);
+        console.log(allAbove100); // false  
+        
+// 8. find first <35 marks
+        const marks = [45, 32, 50, 60, 27];
+        const fail = marks.find(m => m < 35)  
+        console.log(fail);
+        
+// 9. find unique category
+        const data = [
+        {name: "Apple", category: "Fruit"},
+        {name: "Banana", category: "Fruit"},
+        {name: "Broccoli", category: "Vegetable"}
+        ];
+        let uniques = [...new Set(data.map(item => item.category))];
+        console.log(uniques);   
+        
+// 10. Extract numbers > 10 and square them
+        const nu = [5, 10, 12, 3, 20];
+
+        const res = nu
+        .filter(n => n > 10)
+        .map(n => n * n);
+        console.log(res); // [144, 400]        
+
+ //11. Count total characters of all strings
+        const arr6 = ["JS", "Python", "React"];
+
+        const total = arr6 .reduce((acc, str) => acc + str.length, 0);
+        console.log(total); // 13     
+        
+// 12. Sum only even numbers
+        const num7 = [1, 2, 3, 4, 5, 6];
+
+        const totals = num7
+        .filter(n => n % 2 === 0)
+        .reduce((acc, n) => acc + n, 0);
+        console.log(totals); // 12 
+        
+// 13. Get unique values
+        const arr8 = [1, 2, 2, 3, 4, 4, 5];
+
+        const uniqu = arr.filter((v, i) => arr8.indexOf(v) === i);
+        console.log(uniqu); // [1, 2, 3, 4, 5]   
+        
+// 14. Average score of passed students
+        const studentss = [
+        { name: "Ram", score: 40 },
+        { name: "Charan", score: 85 },
+        { name: "Anu", score: 72 }
+        ];
+
+        const passed = studentss.filter(s => s.score >= 50);
+        const avg = passed.reduce((acc, s) => acc + s.score, 0) / passed.length;
+        console.log(avg); // 78.5   
+        
+//15. Flatten array + remove negatives + sum
+        const arr9 = [1, [2, -3], [4, 5, -6]];
+
+        const resultss = arr9
+        .flat()
+        .filter(n => n >= 0)
+        .reduce((acc, n) => acc + n, 0);
+        console.log(resultss); // 12        
+    </script>
+</body>
+</html>

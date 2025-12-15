@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+</head>
+<body>
+    <ul>
+        <li>Arrays Def: An array is a group of similar data types that can share a common name.</li>
+        <li>The Arrays index begins from Zero</li>
+        <li>Hectogenious : Also we can store multiple types of values in single array.
+            var arr = [200, true, "Malathi", "Nandini", "Pavani"] - Mixed types
+        </li>
+    </ul>
+    <p>We can create arrays in 3 ways.</p>
+    <p>1. Var arr = new Array()</p>
+    <p>2. Var arr = new Array("Malathi", "Nandini", "Pavani")</p>
+    <p>3. var arr = ["Malathi", "Nandini", "Pavani"] -  Without new keyword ***</p>
+
+    <h3>Adding element to an Array</h3>
+    <p>arr[0] = "Ram"</p>
+
+    <h3>Accesing Array element:</h3>
+    <p>arr [2]</p>
+
+    <h2>Array Methods :</h2>
+     <p>
+            arr.push(5)      // add at end
+            arr.pop()        // remove last
+            arr.unshift(1)   // add at start
+            arr.shift()      // remove start element - 0 element
+            arr.slice()      // Copy or extract part and n-1 element varaku
+            arr.reverse()    // reverse chestadi array ni
+            arr.join()       // Convert to string - Joins all elements into a string
+            arr.includes()   // Check if value exist or not - Returns true/false.
+            arr.find()       // First matching element Returns
+            arr.findIndex()  // Similar to find(), but returns index - First matching index
+            arr.map()        // Returns NEW array with same index after applying logic to each element
+            arr.filter()     // Returns NEW array with elements matching condition - Filter elements
+            arr.reduce()     // Reduce to single value - Used for total, sum, multiplication, etc. 
+            arr.every()      // Returns true only if all elements satisfy condition - Check if all match 
+     </p>
+
+    <script>
+       let arr1 = [10,20,30,40,50]
+       arr1[3] = 60;  // Adding element to an Array
+       console.log(arr1)
+       console.log(arr1[2])  // accesing element from array
+       console.log(arr1.length)  // length f an array
+       console.log(arr1.indexOf(30))  //element index value identify ki
+
+       let arr2 = [10, 20, 30, 40];
+       let part = arr2.slice(1, 3);  // 3-1 = 2 varaku slice so 20, 30 only
+       console.log(part); // [20, 30]
+
+       arr2.reverse()
+       console.log(arr2)
+
+      let arr3 = ["a", "b", "c"];
+      console.log(arr3.join("-")); // "a-b-c"
+      console.log(arr3.join()); // "a,b,c"   
+    //  Joins all elements into a string - Just join chestadi 3 supparate strings ni kalipi oka String ga
+
+      let arr4 = [100,200,300,400,500]
+      console.log(arr4.includes(100))  // include
+
+      // find() - First matching element
+      console.log(arr4.find(x => x >300))
+
+      // findIndex() - First matching index
+      console.log(arr4.findIndex(x => x > 300))
+
+// Transform : map(), filter(), reduce() , sort()    
+
+      // map() - Returns NEW array with same index after applying logic to each element.
+      let arr6 = [1, 2, 3, 4];
+      let big = arr6.map(x => x > 2);
+      console.log(big); // [false, false, true, true]
+      let doubled = arr6.map(x => x * 2);
+      console.log(doubled); // [2, 4, 6, 8]
+
+      // filter()
+      let arr7 = [50,60,70,80,90,100]
+      let bigVal = arr7.filter( x => x > 70)
+      console.log(bigVal)
+
+      // reduce() - Used for total, sum, multiplication, etc.
+      let arr8 = [1, 2, 3, 4];
+      let sum = arr8.reduce((total, num) => total + num, 0);
+      console.log(sum); // 10
+
+      // every() -  Returns true only if all elements satisfy condition - Check if all match 
+      let arr9 = [100, 22, 40, 60]
+      let results = arr9.every( x => x % 2 === 0)  
+      console.log(results)  // true
+      //
+      let arr10 = [3,100, 22, 40, 60]
+      let result = arr10.every( x => x % 2 == 0)
+      console.log(result)  // false   
+
+      //================ using for loop code =======================
+
+      let array1 = [1,2,3,4,5,6,7,8]
+//1. nth or last element get ki
+      let lastElement = array1[array1.length-1] // here use [], not () these because it is  not a function 
+      console.log(lastElement)
+      let lastSecondElement = array1[array1.length-2]
+      console.log(lastSecondElement)
+
+// 2. Middle value ki - array ni 1st half chesi 1,2,3,4 thyen next value mid avuthadi ala identify
+      console.log(array1[Math.floor(array1.length / 2)])  // o/p 5
+
+      let array2 = [1,2,3,4,5,6,7]
+       console.log(array2[array2.length / 2]) // undefined 
+       // because total length 7, half 3.5 so Array do NOT have index 3.5 , so no index right
+       //  Indexes must be 0,1,2,3,4,5,6 only.
+
+       console.log(array2[Math.floor(array2.length / 2)])
+
+// 3. odd or even
+    let array3 = [10,21,30,41,15,6,7]
+        for(let i=0; i<=array3.length; i++){
+            if(i%2 === 0){
+                console.log(array3[i] +  ' even number')
+            }else{
+                console.log(array3[i] +  ' Odd Number')
+            }
+        }    
+      
+ // 4. Find the largest number in an array (without using Math.max).
+        let array4 = [30,70,60,50,90]
+        let max =   array4[0]
+        let secondMax = -Infinity; // Helps when numbers are negative.
+
+        // Step 1: Find max
+        for (let i = 1; i < array4.length; i++) {
+          if (array4[i] > max) {
+            max = array4[i];
+          }
+        }
+
+        // Step 2: Find the second largest
+        for (let i = 0; i < array4.length; i++) {
+          if (array4[i] !== max && array4[i] > secondMax) {
+            secondMax = array4[i];
+          }
+        }
+
+        console.log("Max:", max);          // 90
+        console.log("Second Max:", secondMax); // 70
+        // logic code -> i = 1 → value = 70
+
+        // i = 0 → value = 30
+        // 30 !== 90 → true
+        // 30 > -Infinity → true
+        // ➡ secondMax = 30
+
+        // i = 1 → value = 70
+        // 70 !== 90 → true
+        // 70 > 30 → true
+        // ➡ secondMax = 70
+
+        // i = 3 → value = 50
+        // 50 !== 90 → true
+        // 50 > 70 → false
+        // ➡ no change
+        // secondMax = 70
+
+        // i = 4 → value = 90 (max)
+        // 90 !== 90 → false
+        // ➡ skip this value
+        // secondMax = 70
+
+        let min = array4[0]
+        for(let i=1; i<array4.length; i++){
+            if(array4[i] < min){
+                min = array4[i]
+            }
+        }
+        console.log(min)
+        
+// difference b/w max and min
+        let maxx = array4[0];
+        let minn = array4[0];
+
+        // Find max and min
+        for (let i = 1; i < array4.length; i++) {
+            if (array4[i] > maxx) {
+                maxx = array4[i];
+            }
+            if (array4[i] < minn) {
+                minn = array4[i];
+            }
+        }
+
+        let difference = maxx - minn;
+
+        console.log("Max:", maxx);           // 90
+        console.log("Min:", minn);           // 30
+        console.log("Difference:", difference); // 60        
+
+    // using max
+    // Max and Min values ki array support cheyadu so spread operator use cheyali
+        let maxVal = Math.max(...array4)
+        console.log(maxVal)
+
+// 5. Count how many even and odd numbers are in an array
+     let nums = [100,121,300,401,150,6,7]
+       let evencount=[]
+       let oddCount = []
+
+     for(let i=0; i<nums.length; i++){
+        if(nums[i]%2 === 0){
+            evencount.push(nums[i])
+        }else{
+           oddCount.push(nums[i])
+        }
+       }
+       console.log(evencount);
+       console.log(oddCount);
+
+// 6. Reverse an array without using .reverse().
+        let numbers = [500,600,700,800,900,1000]
+        let reverse = []
+        for(let i=numbers.length-1; i>=0; i--){
+           reverse.push(numbers[i])
+        }
+     console.log(reverse)
+  // using while loop
+    let reversed = []
+     let i = numbers.length - 1;
+      while (i >= 0) {
+        reversed.push(numbers[i]);
+        i--;
+      }
+    console.log(reversed);
+
+// 7. two common values in arrays
+        let val1 = [70, 40,60,20,80]
+        let val2 = [10, 40,90,20,30]
+        let commonValues = []
+
+        for(let i=0; i<val1.length; i++){
+            for(let j=0; j<val2.length; j++){
+                if(val1[i] === val2[j]){
+                    commonValues.push(val1[i])
+                }
+            }
+        }
+        console.log(commonValues)
+
+//7.1. non-common elements
+    let resultss = [];
+     for (let i = 0; i < val1.length; i++) {  // Copy val1 elements
+        resultss[resultss.length] = val1[i];
+     }
+
+     for (let i = 0; i < val2.length; i++) {  // Copy val2 elements
+        resultss[resultss.length] = val2[i];
+     }
+    console.log(resultss);
+
+
+// 8 Remove duplicates from an array (no Set).
+    let values = [10,20,20,30,40,30,50,60]
+    let unique = []
+     for(let i=0; i< values.length; i++){
+        if(!unique.includes(values[i])){
+            unique.push(values[i])
+        }
+     }
+console.log(unique)
+// ----- without using includes ----
+    let uniques = [];
+    for (let i = 0; i < values.length; i++) {
+        let exists = false;
+
+        for (let j = 0; j < uniques.length; j++) {
+            if (values[i] === uniques[j]) {
+                exists = true;
+                break;
+            }
+        }
+
+        if (!exists) {
+            uniques.push(values[i]);
+        }
+    }
+
+    console.log(uniques);
+
+//9. sum of array elements
+   let elements = [20,40,60,80]
+   let sums = elements[0] 
+     for(let i=1; i<elements.length; i++){  // array length 4 so don't use <= because i<= elements.lenght iste NAN because 0 to 5
+        sums = sums + elements[i]
+     }  
+    console.log(sums)     
+    // OR
+    let sumss = 0; 
+     for(let i=0; i<elements.length; i++){
+        sumss = sumss + elements[i]
+     }  
+    console.log(sumss)
+  // using "n" numbers sum ki
+    function sumOfNumbers(n){
+     let sumValues = 0;
+        for(let i=0; i<n; i++){
+        sumValues = sumValues + i
+     }  
+     return sumValues  
+     // function ki return or console IMP
+    }
+    console.log(sumOfNumbers(5))  
+
+ //Find how many times a number appears in an array.
+
+        let arr = [1,2,3,2,2,4,3];
+        let num = 2;
+        let count=0;
+
+        for(let i=0; i<arr.length; i++){
+            if(arr[i] === num){
+                count++
+            }
+        }
+        console.log(num, "appears", count, "times");
+
+        let counts = {};
+        for (let i = 0; i < arr.length; i++) {
+        let num = arr[i];
+
+        if (counts[num]) {
+            counts[num]++;      // already exists → increase count
+        } else {
+            counts[num] = 1;    // first time
+        }
+        }
+
+// Print Alternate Order (0,2,4… then 1,3,5)
+    let n = [1,2,3,4,5,6,7,8]
+
+    // First print even indexes (0,2,4,6...)
+        for (let i = 0; i < n.length; i += 2) {  //First loop starts from index 0 and jumps by 2=> key point is i+=2 
+            console.log(n[i]);
+        }
+        console.log("----");
+        // Then print odd indexes (1,3,5,7...)
+        for (let i = 1; i < n.length; i += 2) {
+            console.log(n[i]);
+        }
+ // Count occurrences of ALL numbers
+
+//Output: 3 times
+
+// Return only unique numbers (numbers that appear once).
+
+ [1,2,2,3,4,4,5]
+// Output: [1,3,5]
+
+// Find the middle element of an array (without built-in functions).
+
+ [1,2,3,4,5]
+// Output: 3
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        <h2>Timers: </h2>
+        <p>JavaScript timers are part of the Web APIs, not the JS engine itself.
+           They allow you to delay or repeat code execution.</p>
+    
+        1. setTimeout - Executes a function "once" after a specified delay (in milliseconds).
+          Syntax : const timeoutId = setTimeout(callback, delay, arg1, arg2);
+
+        2 clearTimeout  - Cancels a scheduled setTimeout.
+
+        3 setInterval - Executes a function repeatedly at fixed intervals. means runs every 1sec like that
+          Syntax : const intervalId = setInterval(callback, delay);
+
+        4. clearInterval - Stops an ongoing setInterval.
+    </pre>
+
+        MINI PROJECT 1: STOPWATCH ⏱️
+        🧱 HTML
+        <h2 id="display">00:00:00</h2>
+        <button onclick="start()">Start</button>
+        <button onclick="stop()">Stop</button>
+        <button onclick="reset()">Reset</button>
+
+
+        <h2 id="countdown">10</h2>
+        <button onclick="startCountdown()">Start</button>
+        <button onclick="stopCountdown()">Stop</button>
+
+    <script>
+    // 1. setTimeout
+        setTimeout(()=>{
+           console.log("Hello After 2 seconds")
+        }, 2000)
+
+        // 
+        function greet(name){
+            console.log(`Hello ${name}`)
+        }
+        setTimeout(greet, 2000, "Malathi")
+
+    // 2. clearTimeout
+         const timeoutId = setTimeout(()=>{
+             console.log("This will not run")
+         },3000)
+         clearTimeout(timeoutId)
+
+    // 3. setInterval 
+        // setInterval(()=>{
+        //     console.log('Runs every 1 sec')
+        // }, 1000)
+        
+        // Example
+        let count = 0;
+        const intervalId = setInterval(()=>{
+            count++;
+            console.log(count)
+        }, 1000)
+        console.log(intervalId);
+
+    // 4. clearInterval
+       let counter = 5;
+       const clearIntervalId = setInterval(()=>{
+        counter++;
+        console.log(counter)
+
+        if(counter === 10){
+            clearInterval(clearIntervalId)
+         }
+       }, 1000)    
+
+   //JS executes timers after the call stack is empty - gap time lo eppudaina execute avuthadii
+   setTimeout(() => console.log("Timer"), 0);   
+   console.log("Main");
+   
+   // ✅ Best Coding Practices
+    // ✔ 1. Always store timer IDs
+    const id = setTimeout(() => {}, 1000);
+
+  // ✔ 3. Prefer setTimeout over setInterval for control
+     function run() {
+        task();
+        timerId = setTimeout(run, 1000);
+        }
+
+        let timerId = setTimeout(run, 1000);  
+
+    // -------- MINI PROJECT 1: STOPWATCH ⏱️ ---------------
+  
+        let countt = 0;
+        let timerIdd = null;
+
+        function start() {
+        if (timerIdd !== null) return; // prevent multiple intervals
+
+        timerIdd = setInterval(() => {
+            countt++;
+            document.getElementById("display").textContent = countt;
+        }, 1000);
+        }
+
+        function stop() {
+        clearInterval(timerIdd);
+        timerIdd = null;
+        }
+
+        function reset() {
+        stop();
+        countt = 0;
+        document.getElementById("display").textContent = countt;
+        }
+// count → time in seconds
+// setInterval → increases time every second
+// clearInterval → stops stopwatch
+// timerId !== null → prevents double start
+
+
+    //  PROJECT 2: COUNTDOWN TIMER ⏳
+        let time = 10;
+        let countdownId = null;
+
+        function startCountdown() {
+        if (countdownId !== null) return;
+
+        countdownId = setInterval(() => {
+            document.getElementById("countdown").textContent = time;
+
+            if (time === 0) {
+            clearInterval(countdownId);
+            countdownId = null;
+            alert("Done!");
+            return;
+            }
+
+            time--;
+        }, 1000);
+        }
+
+        function stopCountdown() {
+        clearInterval(countdownId);
+        countdownId = null;
+        }
+
+    </script>
+</body>
+</html>

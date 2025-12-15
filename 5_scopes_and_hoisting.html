@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scopes</title>
+</head>
+<body>
+    <h2> Scopes in JavaScript</h2>
+    <pre>
+JavaScript has 4 main scopes:
+
+1.Global Scope
+2.Function Scope
+3.Block Scope
+4.Lexical Scope
+
+(Plus: Module scope in ES6 modules)
+
+1️⃣ Global Scope => A variable declared outside any function/block is global.
+
+    let a = 10;  // global
+    console.log(a); // 10
+    function test() {
+    console.log(a); // can access global
+    }
+
+2️⃣ Function Scope => Variables declared with var inside a function are accessible only inside that function.
+
+    function test() {
+    var x = 20;
+    console.log(x);  // 20
+    }
+    console.log(x); // ❌ Error - x is function scoped
+
+3️⃣ Block Scope (let and const) => Anything inside { } forms a block.
+
+    Variables declared with let or const stay inside that block.
+    {
+    let a = 5;
+    const b = 10;
+    }
+    console.log(a); // ❌ error
+    console.log(b); // ❌ error
+
+
+    ************** But var is NOT block-scoped: ********
+    {
+    var x = 50;
+    }
+    console.log(x); // ✔ accessible
+
+4️⃣ Lexical Scope => Functions can access variables from their outer scope, even if executed later.
+
+    function outer() {
+    let a = 10;
+
+    function inner() {
+        console.log(a); // inner can access outer
+    }
+    inner();
+    }
+    outer();
+
+
+⭐ Hoisting :--------------------
+
+var → hoisted and initialized as undefined  ------->IMP ******
+let & const → hoisted but kept in TDZ (Temporal Dead Zone)
+
+console.log(a); // var ki undefined
+var a = 10;
+
+console.log(b); // ❌ ReferenceError - let & const ki
+let b = 20;
+
+⭐ Practical Example (Important for Interviews)
+var x = 1;
+function test() {
+  console.log(x); // ❌ undefined (because var x is hoisted)
+  var x = 5;
+}
+test();
+
+
+Explanation:
+
+var x;  // hoisted inside function (shadowing global x)
+console.log(x); // undefined
+x = 5;
+
+ ************ Hoisting imp************
+
+function multiplier(x) {
+  return function(y) {
+    return x * y;
+  };
+}
+const double = multiplier(2);
+console.log(double(5)); // 10
+
+⭐ Summary Table
+Type	              Keywords	              Access
+Global	               any	                   everywhere
+Function	           var	                   inside function only
+Block	               let, const	           inside {} only
+Lexical	closures	    child                  can access parent
+Module	import/export	 inside                module only
+    </pre>
+
+    <script>
+    // 1.  global scope
+        let a = 10;  // global scope - e place lo const, var, let ichina we can access anywhere, because global 
+        console.log(a); // 10
+        function test() {
+        console.log(a); // can access global
+        }
+
+    //  2. Function Scope
+        function test() {
+        var x = 20;          // Function Scope - can access inside this function only
+        console.log(x);  // 20
+        }
+        console.log(x); // ❌ Error - x is function scoped
+
+
+    // 3. block-scoped  (let and const) but not applicable for Var
+        // {
+        // let a = 5;
+        // const b = 10;
+        // }
+        // console.log(a); // ❌ error
+        // console.log(b); // ❌ error
+
+
+        //  ************** But var is NOT block-scoped: ********
+        {
+        var x = 50;
+        }
+        console.log(x); // ✔ accessible
+
+    // 4. Lexical Scope => Functions can access variables from their outer scope, even if executed later.
+
+        function outer() {
+        let a = 10;
+
+        function inner() {
+            console.log(a); // inner can access outer
+        }
+        inner();
+        }
+        outer();
+
+        // console.log(a); // var ki undefined
+        // var c = 20;
+
+        // console.log(b); // ❌ ReferenceError - let & const ki
+        // let b = 20;
+
+    // ---------- coding practice ---------------
+// 1.
+        let d = 10;
+        {
+        let d = 20;
+        console.log(d); 
+        }
+        console.log(d);
+
+// 2 — Shadowing
+        var dx = 5;
+
+        function test() {
+        console.log(dx);
+        var dx = 10;
+        }
+        test();
+
+// Task 3 — Lexical Scope
+        function outer() {
+          const da = 50;
+            function inner() {
+                console.log(da);
+            }
+            return inner;
+        }
+
+        const fn = outer();
+        fn();
+
+// Task 4 — Block vs Function Scope
+    //   if (true) {
+    //     var xy = "hello";
+    //     let yy = "world";
+    //   }
+    //     console.log(xy);
+    //     console.log(yy);
+
+// Task 5 — TDZ
+    // console.log(ab);
+    // let ab = 5;   // ReferenceError
+
+
+// 🔥 3. Hoisting + Scope Tricky MCQs (Must Know)
+//1
+console.log(ba);
+var ba = 10;  // Output: undefined
+
+//2
+// console.log(bd);
+// let bd = 20; // Output: ReferenceError (TD
+
+//3
+var x = 1;
+
+function demo() {
+  console.log(x);
+  var x = 2;
+}
+demo();
+// ✔ Output: undefined (Inside function, var x is hoisted)
+
+
+//4
+console.log(ad);
+{
+  var ad = 10;
+}
+// Output: undefined (var hoisted globally)
+
+//5
+// let ae = 100;
+
+// function test() {
+//   console.log(ae);
+//   let ae = 50;
+// }
+// test();
+// Output: ReferenceError (Because inner a is in TDZ and shadows outer)
+
+//6
+{
+  console.log(x);
+  var x = 5;
+}
+// Output: undefined
+
+//7
+// {
+//   console.log(y);
+//   let y = 5;
+// }
+// Output: ReferenceError
+
+//🔥 4. Closures Explanation (Very Simple)
+//⭐ Definition - A closure is formed when a function remembers its outer variable even after the outer function is finished.
+
+// Example 1: Basic Closure
+function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner;
+}
+
+const c1 = outer();
+c1(); // 1
+c1(); // 2
+c1(); // 3
+
+
+//👉 Inner function remembers count.
+
+// Example 2: Closure + setTimeout
+for (var i = 1; i <= 3; i++) {           // Note: var ******* not recomented use let or const
+  setTimeout(() => console.log(i), 1000);
+}
+// Output:
+// 3
+// 3
+// 3
+// Why?
+// Because var is function-scoped → all callbacks share the same i.
+
+// Fix using let:
+for (let i = 1; i <= 3; i++) {
+  setTimeout(() => console.log(i), 1000);
+}
+
+// Example 3: Closure Factory --- imp************
+function multiplier(x) {
+  return function(y) {
+    return x * y;
+  };
+}
+
+const double = multiplier(2);
+console.log(double(5)); // 10
+
+// Example 4: Private Variables (Real Project Example)
+function counter() {
+  let count = 0;
+
+  return {
+    inc() { count++; },
+    get() { return count; }
+  };
+}
+
+const ce = counter();
+ce.inc();
+ce.inc();
+console.log(ce.get()); // 2
+    </script>
+</body>
+</html>

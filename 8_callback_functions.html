@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback Functions</title>
+</head>
+<body>
+    <pre>
+        Callback Function :- A callback is a function passed as an argument to another function and executed later.
+        ✔ JavaScript uses callbacks heavily for:-
+            asynchronous programming
+            event handling
+            timers
+            API calls
+            animation loops
+            array methods (map, forEach etc.)
+    </pre>
+    <script>
+    //1. Callback Example
+
+        function first(callback){
+            callback()
+            console.log('This is first function')
+        }
+        function second(){
+            console.log('This is second function')
+        }
+        first(second);  //o/p This is second function 
+                          //  TThis is first functionhis is first function
+        // 
+        function greet(name, callback) {
+        console.log("Hello " + name);
+        callback();
+        }
+        function sayBye() {
+        console.log("Bye!");
+        }
+        greet("Ram", sayBye);
+
+    // Example - 2
+       function add(a,b){
+         console.log(a+b)
+       }  
+       function product(a,b){
+          console.log(a*b)
+       }
+       function calculator(val1, val2, operation){
+          operation(val1, val2)
+       }
+       calculator(5, 5, add);
+       calculator(5, 5, product);
+
+    // Anonymous callback
+       function addition(num1, num2, callback){
+        let results = num1 + num2;
+          callback(results)
+       }  
+       addition(6,6, function(ans){
+          console.log("Results:", ans)
+       })
+    </script>
+</body>
+</html>

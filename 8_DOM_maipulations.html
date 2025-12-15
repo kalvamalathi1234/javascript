@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulations</title>
+</head>
+<body>
+    <h2>DOM Manipulations :-</h2>
+    <pre>
+        1.Selecting elements
+        2. Changing HTML/CSS
+        3. Adding/removing elements
+        4. innerText vs innerHTML
+    </pre>
+
+    <pre>
+        DOM Manipulation in JavaScript — Full Guide
+        ⭐ 1. Selecting Elements - document.getElementById()
+        const title = document.getElementById("main-title");
+        const items = document.getElementsByClassName("item");
+        const divs = document.getElementsByTagName("div");
+
+        ✔ document.querySelector() → returns first match
+        const btn = document.querySelector(".btn");
+
+        ✔ document.querySelectorAll() → returns NodeList
+        const links = document.querySelectorAll("a");
+
+        ⭐ 2. Changing Content
+        ✔ innerText
+        title.innerText = "Hello World";
+
+        ✔ textContent
+        title.textContent = "Updated Title";
+
+        ✔ innerHTML
+        document.getElementById("app").innerHTML = "<h2>New UI</h2>";
+
+
+        👉 innerHTML re-renders → slower + unsafe for dynamic user input (XSS risk).
+
+        ⭐ 3. Changing Styles
+        Inline styles
+        title.style.color = "red";
+        title.style.fontSize = "24px";
+
+        Add/Remove class
+        title.classList.add("active");
+        title.classList.remove("hidden");
+        title.classList.toggle("dark-mode");
+
+        ⭐ 4. Attributes
+        ✔ Get attribute
+        const src = img.getAttribute("src");
+
+        ✔ Set attribute
+        img.setAttribute("src", "new.jpg");
+
+        ✔ Remove attribute
+        input.removeAttribute("disabled");
+
+        ⭐ 5. Creating & Adding Elements
+        Create element
+        const li = document.createElement("li");
+        li.innerText = "New Item";
+
+        Append at end
+        list.appendChild(li);
+
+        Add before specific element
+        list.insertBefore(li, list.firstChild);
+
+        Append multiple → faster
+        const frag = document.createDocumentFragment();
+        ["A", "B", "C"].forEach(text => {
+        const li = document.createElement("li");
+        li.innerText = text;
+        frag.appendChild(li);
+        });
+        list.appendChild(frag);
+
+        ⭐ 6. Removing Elements
+        Remove itself
+        element.remove();
+
+        Remove child
+        parent.removeChild(child);
+
+        ⭐ 7. Event Listeners
+        Basic click event
+        button.addEventListener("click", () => {
+        console.log("Clicked!");
+        });
+
+        Remove event
+        function greet() {
+        console.log("Hello");
+        }
+
+        btn.addEventListener("click", greet);
+        btn.removeEventListener("click", greet);
+
+        event.target
+        document.addEventListener("click", (e) => {
+        console.log(e.target);
+        });
+
+        ⭐ 8. Event Bubbling & Capturing
+
+        ✔ Bubbling → inside → outside
+        ✔ Capturing → outside → inside
+
+        element.addEventListener("click", handler, true);  // capturing
+        element.addEventListener("click", handler, false); // bubbling
+
+        ⭐ 9. DOM Traversing
+        Parent
+        child.parentElement;
+
+        Children
+        parent.children;
+
+        Siblings
+        element.nextElementSibling;
+        element.previousElementSibling;
+
+        ⭐ 10. Form Handling
+        Get input value
+        const value = document.querySelector("#username").value;
+
+        Prevent form submit refresh
+        form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        });
+
+        🔥 REAL INTERVIEW-LEVEL DOM TASKS (With Answers)
+        1️⃣ Change background color when button clicked
+        document.querySelector("#btn").addEventListener("click", () => {
+        document.body.style.background = "lightblue";
+        });
+
+        2️⃣ Show/Hide password
+        const pass = document.getElementById("password");
+        const icon = document.getElementById("toggle");
+
+        icon.addEventListener("click", () => {
+        pass.type = pass.type === "password" ? "text" : "password";
+        });
+
+        3️⃣ Create a TODO item
+        document.getElementById("addBtn").addEventListener("click", () => {
+        const txt = document.getElementById("input").value;
+        const li = document.createElement("li");
+        li.innerText = txt;
+        document.querySelector("#list").appendChild(li);
+        });
+
+        4️⃣ Counter App (Increase/Decrease/Reset)
+        let count = 0;
+
+        document.getElementById("inc").onclick = () => {
+        count++;
+        display.innerText = count;
+        };
+
+        document.getElementById("dec").onclick = () => {
+        count--;
+        display.innerText = count;
+        };
+
+        document.getElementById("reset").onclick = () => {
+        count = 0;
+        display.innerText = count;
+        };
+
+        5️⃣ Highlight active menu
+        const items = document.querySelectorAll(".menu-item");
+
+        items.forEach(i => {
+        i.addEventListener("click", () => {
+            items.forEach(x => x.classList.remove("active"));
+            i.classList.add("active");
+        });
+        });
+
+        6️⃣ Show modal popup
+        openBtn.onclick = () => modal.classList.add("show");
+        closeBtn.onclick = () => modal.classList.remove("show");
+
+        7️⃣ Input live validation
+        input.addEventListener("input", () => {
+        msg.innerText = input.value.length < 5 ? "Too short" : "OK";
+        });
+
+        8️⃣ Slideshow next/prev
+        let index = 0;
+        function show() {
+        images.forEach(img => img.style.display = "none");
+        images[index].style.display = "block";
+        }
+
+        next.onclick = () => { index = (index + 1) % images.length; show(); };
+        prev.onclick = () => { index = (index - 1 + images.length) % images.length; show(); };
+
+        9️⃣ Fetch & display data
+        fetch("https://jsonplaceholder.typicode.com/users")
+        .then(res => res.json())
+        .then(data => {
+            data.forEach(user => {
+            const li = document.createElement("li");
+            li.innerText = user.name;
+            list.appendChild(li);
+            });
+        });
+    </pre>
+</body>
+</html>

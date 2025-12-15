@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Filter: </h2>
+    <p>Ye condition ni ayithe match avuthado adi return chestadi.</p>
+    <pre>
+        filter() is a higher-order array method that:
+
+        ✔ loops through an array
+        ✔ applies a condition (returns true/false)
+        ✔ returns a new array with only the elements that passed the condition
+
+        👉 Original array never changes (immutable) means that inside values Pick only elements that match a condition.
+    </pre>
+    <script>
+// 1. Filter even numbers
+   const numbers = [1, 2, 3, 4, 5];
+   let evens = numbers.filter(ele => ele%2 === 0);
+   console.log(evens);
+
+// 2. Filter strings with length > 3
+   const words = ["js", "html", "react", "go"];
+   let ans = words.filter(w => w.length > 3)  
+   console.log(ans);
+
+// 3. Filter numbers greater than 10
+   const nums = [5,12,3,20,15];
+   console.log(nums.filter(n => n >10));
+   
+// 🟡 MEDIUM LEVEL
+// 4 Filter object by age > 18   
+    const users = [
+        {name:" Malathi", age: 28},
+        {name:" Nandini", age: 24},
+        {name:" Pavani", age: 22},
+        {name:" Tanmai", age: 6},
+    ]
+    
+    let above18 = users.filter(u => u.age > 18);
+    console.log(above18);
+
+// 5. Filter products in stock
+    const products = [
+        {name:"Laptop", stock:0},
+        {name:"Mouse", stock:10},
+        {name:"Keyboard", stock:5}
+      ];
+
+        const available = products.filter(p => p.stock > 0);
+        console.log(available); 
+        
+// 6. start with letter 'S'
+    const names = ["potti", "Ram", "Chotu", "Sankar"];
+    console.log(names.filter(n => n.startsWith('S')));
+
+//  HARD LEVEL
+// 7. Filter unique values (remove duplicates)
+    const arr = [1,2,2,3,4,4];
+
+    const unique = arr.filter((value, index, array) =>
+    array.indexOf(value) === index
+    );
+    console.log(unique);  // [1,2,3,4] 
+
+    //
+    let uniques = []
+    for(let i=0; i<arr.length; i++){
+         if (!uniques.includes(arr[i])) {
+            uniques.push(arr[i]);
+        }
+    }
+  // Best method (Fastest) — Using a Set ********
+    const uniqu = [...new Set(arr)];
+    console.log(uniqu); // [1,2,3,4]        
+    
+// Search feature (case-insensitive) - "Return items containing the text"
+    const user = ["Ram", "Charan", "Ravi", "Anu"];
+
+    function search(query) {
+    return user.filter(u =>
+        u.toLowerCase().includes(query.toLowerCase())
+    );
+    }
+    console.log(search("ra"));  
+    // ["Ram", "Charan", "Ravi"]
+    
+
+// Filter nested objects (skill contains ‘JS’)
+        const devs = [
+        {name:"A", skills:["HTML", "CSS"]},
+        {name:"B", skills:["JS", "React"]},
+        {name:"C", skills:["Python"]}
+        ];
+        const jsDevs = devs.filter(dev => dev.skills.includes("JS"));
+        console.log(jsDevs);
+
+// Remove users who failed (score < 40)
+      const students = [
+        {name:"Ram", score:35},
+        {name:"Anu", score:80},
+        {name:"Ravi", score:20}
+        ];   
+        
+       const passed = students.filter(stu => stu.score > 40);
+       console.log(passed);
+
+// Filter based on multiple conditions
+      const people = [
+        {name:"A", age:25, city:"Delhi"},
+        {name:"B", age:17, city:"Mumbai"},
+        {name:"C", age:30, city:"Delhi"}
+        ]; 
+        const result = people.filter(p=> p.age > 18 && p.city === "Delhi");
+        console.log(returns);
+
+// ilter + Map combination - Pick names of users with age > 20
+        const users1 = [
+        {name:"A", age:18},
+        {name:"B", age:22},
+        {name:"C", age:25},
+        ];
+        const uNames = users1
+        .filter(u => u.age > 20)
+        .map(u => u.name);
+        console.log(uNames); // ["B", "C"]
+        
+// BONUS HARD INTERVIEW QUESTION - Return users whose TODOS are completed
+      const users2 = [
+        {name:"A", todos:[{task:"a", done:true}]},
+        {name:"B", todos:[{task:"b", done:false}]},
+        {name:"C", todos:[{task:"c", done:true}]}
+        ];
+
+        const completed = users2.filter(u =>
+        u.todos.some(todo => todo.done === true)
+        );
+        console.log(completed);        
+    </script>
+</body>
+</html>

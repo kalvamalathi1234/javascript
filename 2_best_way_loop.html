@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <pre>Summary: Which one to use?
+for...of
+
+✔ Cleaner
+✔ Direct value
+✔ No need for index
+✔ Good for reading arrays
+
+for (let i=0; i<array.length; i++)
+ Needed when:
+You need the index (i)
+You want to modify the array at specific positions
+
+Final Ranking (Best → Least Recommended)
+1️⃣ map() → Best for transforming arrays
+2️⃣ forEach() → Good for looping and pushing
+3️⃣ for...of → Clean and simple
+4️⃣ for (i=0; i<…) → Use only when index is needed
+</pre>
+    <script>
+         //1st Shortcut Using map()
+          let salarie = [10000, 20000, 30000, 40000]
+        let updated = salarie.map(sal => sal + sal / 10);
+        console.log(updated);
+
+        // 2nd way - forEach
+        function incrementUsingForEach(salaries) {
+            let hike = [];
+
+            salaries.forEach((sal) => {
+                let increment = sal / 10;
+                hike.push(sal + increment);
+            });
+
+            return hike;
+        }
+
+        console.log(incrementUsingForEach(salaries));
+
+        // 3rd way - 
+        let salaries = [1000, 2000, 3000, 4000]
+        function increaseSal(salaries) {
+            let hike = []
+            for (let sal of salaries) {
+                let increment = sal / 10;
+                hike.push(sal + increment)
+            }
+            return hike
+        }
+        console.log(increaseSal(salaries));
+
+        //4th - not recomended - using for loop i=0 it will use mainly if we want index or changing index values
+        function increment(salaries) {
+            let hike = []
+            for (let i = 0; i < salaries.length; i++) {
+                let incrementSal = salaries[i] / 10
+                hike.push(salaries[i] + incrementSal)
+            }
+            return hike
+        }
+        console.log(increment(salaries))
+
+     
+             // 1 - 50 even
+        function evenNumbers (even){
+            for(let i=1; i<= even; i++){
+                if(i %2 === 0){
+                   console.log(i)
+                }
+            
+            }
+        }
+        console.log(evenNumbers(50))
+    </script>
+</body>
+
+</html>

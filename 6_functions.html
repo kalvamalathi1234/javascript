@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions</title>
+</head>
+<body>
+    <h2>Functions</h2>
+    <p>100 lines of code ni different places lo 100 times rasekanet ils oka function lo raasi call chestam a 100 places lo</p>
+    <p>continues ga 5 times display cheseki loop ni use chestam, but one statement or action ni okasari call then some lines code, 
+        and i want to call this statement again so that calling process ki use avuthadi main</p>
+    <p>Note: Function lo return anedi optional but rayakunda run cheste will get undefined in output.
+             so function want to return something use return otherwise use document.write directly , or console.log.
+    </p>    
+    <ul>
+        <li>A function is a reusable block of code that performs a specific task.</li>
+        <li>Why Use Functions? <br /> 
+            1.Avoid repeating code
+            2.Make code clean
+            3.Easy to debug
+            4.Accept inputs → process → return output
+        </li>
+        <li>Function Declaration : <br /> 
+            function functionName(parameter1, parameter2) {
+                // logic
+                return something;
+              }
+        </li>
+        <li>Function Expression :<br />     <!-- Means oka variable ki assign cheyadam -->
+            let fun = function(a, b) {
+                return a + b;
+            };
+        </li>
+        <li>Arrow Function : <br /> 
+            let fun = (a, b) => a + b;
+        </li> 
+        <li>Parameters vs Arguments <br>
+            Parameters → variables inside function <br>
+            Arguments → actual values passed <br>
+        </li> 
+        <li>Return Statement : <br>
+            Function ends when return is hit.<br>
+            It gives back a value.<br>
+        </li> 
+        <li>Example : <br>
+             function fun() { <br>
+                return 10;   <br>
+                console.log("Won’t run"); <br> // ignored
+             }
+        </li>
+        <li>Anonymous function : <br>
+            Without having any function name is called
+        </li>
+        <li>Immediate invoked function  :-  ante one time matrame use chestam
+              direct e function call ayinapudu sum print avuthadi
+        </li>
+        <li>Arraow Function  :-  without having any name and function keyword called Arrow function</li>
+    </ul>
+    <script>
+//1. Named function  -> add is called  Named function
+        function add(a, b) {   // a,b parameters
+            return a + b;
+        }
+       console.log(add(10, 20));   // 10,20 arguments
+     // another way
+      function add(a, b) {   // a,b parameters
+        let sum = a+b;
+          return sum
+        }
+       console.log(add(10, 20));
+// 2. Return Statement
+        function fun() { 
+             return 10;  
+             console.log("Won’t run");// ignored
+            }
+// 3. Default Parameters
+        function greet(name = "User") {
+            console.log("Hello " + name);
+        }
+        function products(item1, item2=5){
+            return item1 * item2;
+        } 
+        result = products(10);
+        console.log(result);
+
+// 4. Anonymous function
+        var SUM = function(val1, val2){
+                  return val1+val2
+                }
+        console.log(SUM(3,5))
+
+// 5. Immediate invoked function - ante one time matrame use chestam
+     // direct e function call ayinapudu sum print avuthadi
+    let multiply = (
+                    function(val1, val2){
+                        console.log(val1 * val2);
+                        return val1 * val2;
+                    }
+                  )(5,5);
+     console.log(multiply)             
+
+//6. Arraow Function - without having any name and function keyword called Arrow function   
+        let product = (val1, val2) => {
+            return val1*val2
+        }   
+        console.log(product(3,3));
+
+//7. Rest parameters
+        function addition(item1, item2, ...rest){
+            let add = item1 + item2;
+            for(num of rest){
+                add = add + num;
+            }
+            return add;
+        }
+        console.log(addition(2,3,4,5,6))
+
+//8. Function Calling  another function  
+    function add(a, b) {     // Function 1: adds two numbers
+            return a + b;
+        }
+
+    function multiplySum(a, b) {     // Function 2: multiplies sum of two numbers by 2
+            let sum = add(a, b);   // Calling add() inside another function
+            return sum * 2;
+        }
+
+        console.log(multiplySum(5, 10)); // Output: 30
+
+//========== problem solving ===============================
+
+  // 1. Write a function to find the MAX value in an array.
+    let value1 = [10, 20, 5, 90]
+     function maxValue(){
+            let max = 0;
+        for(let i=1; i< value1.length; i++){
+            if(value1[i] > max){
+                max = value1[i]
+            }
+        }
+        return max
+        }
+    console.log(maxValue(value1))
+
+// -=----- we can also write like this  ------
+//Note : using num parameter it will accept the parameters to that function like this maxValue(value1)
+    // let value1 = [10, 20, 5, 90]
+    //  function maxValue(num){  // using num parameter
+    //         let max = num[0];  // means value1[0]
+    //     for(let i=1; i< num.length; i++){
+    //         if(num[i] > max){
+    //             max = num[i]
+    //         }
+    //     }
+    //     return max
+    //     }
+    // console.log(maxValue(value1))
+
+
+//2. Write a function to reverse an array manually.(No reverse())
+    let value2 = [10, 20, 50, 90]
+     function reverseValue(arr){
+        let reverse = []
+        for(let i = arr.length-1; i >= 0;  i--){
+          reverse.push(arr[i])
+        }
+        return reverse
+        }
+        console.log(reverseValue(value2))
+
+
+// 3️. Write a function that counts how many even numbers are in an array.
+    let value3 = [1, 2, 3, 4, 6];
+
+        function countEven(arr) {
+            let count = 0;
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] % 2 === 0) {
+                    count++;   // increase count
+                }
+            }
+            return count;
+        }
+        console.log(countEven(value3));   // Output: 3
+
+// 4. Write a function that returns the factorial of a number.
+      //factorial(5) → 120
+     function factorial(n){
+         let results = 1;
+            for(let i=1; i <= n; i++){
+            results = results * i
+            }
+            return results
+        }
+     console.log(factorial(5))
+
+//5. Write a function to check if a number is prime.
+    // isPrime(7) → true
+    // isPrime(9) → false
+    function isPrime(num) {
+        if (num <= 1){  // 0,1 negative numbers are not prime
+            return false;
+        }
+        for (let i = 2; i < num; i++) {
+            if (num % i === 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+    console.log(isPrime(7)); // true
+    console.log(isPrime(9)); // false
+
+// using While loop - isPrime
+    function isPrime(num) {
+        if (num <= 1) return false;
+
+        let i = 2;
+        while (i * i <= num) {
+            if (num % i === 0) return false;
+            i++;
+        }
+        return true;
+    }
+
+    console.log(isPrime(5)); // true
+    console.log(isPrime(15)); // false
+
+// 6️. Write a function that merges two arrays manually.(no concat())
+
+  function mergeValues(item1, item2){
+    let merge=[]
+       for(let i=0; i< item1.length; i++){
+            merge.push(item1[i])
+        }
+        for(let j=0; j< item2.length; j++){
+            merge.push(item2[j])
+        }
+        return merge
+    }
+    let array1=[1,2,3]
+    let array2=[4,5,6]
+  console.log(mergeValues(array1, array2))
+
+//----- Merge Two Arrays Using concat() ----
+    function mergeArrays(arr1, arr2) {
+        return arr1.concat(arr2);
+    }
+
+    console.log(mergeArrays([1, 2, 3], [4, 5, 6]));
+    // Output: [1, 2, 3, 4, 5, 6]
+  
+// 7️.Write a function to find the SECOND largest number in an array.
+let Array = [20,40,60,80,90,100]
+function secondLarge(arr){
+    let max = 0;
+    let secondMax;
+    for(let i=0; i<arr.length; i++){
+        if(arr[i] > max){
+            max = arr[i]
+        }
+    }
+    for(let j=0; j<arr.length; j++){
+        if(arr[j] !== max && arr[j] < max){  // note : arr[j] < max , is lessthan max because 1st max this value so
+            secondMax = arr[j]
+        }
+    }
+    return secondMax
+}
+console.log(secondLarge(Array))
+
+//8️. Write a function that prints numbers from 1 to N. Use a loop inside a function.
+
+  function numbers(n){
+    let nums = []
+    for(let i=1; i<=n; i++){
+       nums.push(i)
+    }
+    return nums
+  }
+  console.log(numbers(7))
+// Output: [1, 2, 3, 4, 5, 6, 7]
+
+// 9️. Write a function that returns sum of digits.
+//sumDigits(1234) → 10
+
+        function sumDigits(n) {
+            let sum = 0;
+            let str = n.toString();  // convert number to string
+
+            for (let i = 0; i < str.length; i++) {
+                sum += Number(str[i]);  // convert each character back to number
+            }
+
+            return sum;
+        }
+
+        console.log(sumDigits(1234));  // Output: 10
+
+// 10. Write a function to find missing number from 1 to N.**
+arr = [1,2,4,5]  // missing → 3   
+function findMissing(arr) {
+    for (let i = 1; i <= arr.length + 1; i++) {
+        if (!arr.includes(i)) {
+            return i;
+        }
+    }
+}
+
+console.log(findMissing([1, 2, 4, 5]));
+
+// 11. prime number
+    function primeNumbers(arr) {
+        let primes = [];
+
+        for (let i = 0; i < arr.length; i++) {
+            let num = arr[i];
+            let isPrime = true;
+
+            if (num <= 1) continue;
+
+            // simple divisor check
+            for (let j = 2; j < num; j++) {
+                if (num % j === 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+            if (isPrime) {
+                primes.push(num);
+            }
+        }
+        return primes;
+    }
+    console.log(primeNumbers([1,2,3,4,5,6,7,8,9,10,11]));
+
+    </script>
+</body>
+</html>

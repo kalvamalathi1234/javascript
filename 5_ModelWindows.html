@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Windows</title>
+</head>
+<body>
+    <h2>Model windows :-</h2>
+    <pre>3 types=> alert(), prompt(), confirm() we can use for different purposes.</pre>
+    
+    <ul>
+        <li>prompt() -> user nundi data enter cheyali input ante prompt ni use cheyali.</li>
+        <pre>alert() -> Alert test message. Display a Message
+            ✔ Used to show information
+            ✔ Only OK button ***
+
+        Ex: alert("Welcome to JavaScript!"); 
+        </pre> 
+        <pre>confirm() -> Yes/No / OK-Cancel
+            ✔ Ask the user to confirm
+            ✔ Returns:
+
+            true → if user clicks OK
+            false → if user clicks Cancel
+
+         Ex: let result = confirm("Are you sure you want to delete?");
+               console.log(result);   
+        </pre>
+
+        <pre> prompt() -> Take Input from User
+            ✔ Asks the user for text input
+            ✔ Returns:
+
+            string → if entered
+            null → if cancelled
+
+        Ex: let name = prompt("Enter your name:");
+             console.log("Hello " + name);    
+        </pre>
+    </ul>
+
+    <script>
+       // Full Example (All 3 Combined)
+        let username = prompt("Enter your name:");
+
+        if (username) {
+        let ok = confirm("Do you want to continue?");
+        
+        if (ok) {
+            alert("Welcome " + username);
+        } else {
+            alert("Action cancelled!");
+        }
+        } else {
+        alert("You didn't enter anything!");
+        }
+    </script>
+</body>
+</html>

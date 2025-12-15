@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+</head>
+<input>
+    <h2>Events:-</h2>
+    <p>Events are actions or occurrences that happen in the browser which JavaScript can respond
+         to—like a user clicking a button, typing in an input, or a page loading.</p>
+
+    <pre>
+    🖱 Mouse Events
+        click
+        dblclick
+        mouseover
+        mouseout
+        mousemove
+        mousedown
+        mouseup
+
+    ⌨ Keyboard Events
+        keydown
+        keyup
+        keypress (deprecated)
+
+    📄 Form Events
+        submit
+        change
+        input
+        focus
+        blur
+
+    🌐 Window / Document Events
+        load
+        DOMContentLoaded
+        resize
+        scroll
+        unload
+    </pre>     
+
+    <pre>
+        Useful  Properties:
+        Property	         Meaning
+        e.target	         Actual element clicked
+        e.currentTarget 	 Element listener attached to
+        e.type	             Event type
+        e.preventDefault()	 Stops default behavior
+        e.stopPropagation()	 Stops bubbling
+    </pre>
+    <pre>
+       1. Event basics
+       2. click, keyup, keydown
+       3. Event bubbling / capturing
+       4. Event delegation (very important)
+    </pre>
+
+
+    // ❌ Inline HTML (Not Recommended)
+      <button onclick="alert('Clicked')">Click</button>
+      <button id="btn">Button</button>
+      <button id="btn1">Button1</button>
+      <button id="btn2">Button2</button>
+
+       <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        </ul>
+
+        <button id="btn4">Button4</button>
+        <pre>
+            Q: Difference between target and currentTarget?
+                ✔ target → actual element clicked
+                ✔ currentTarget → element with listener
+
+           !!. Use preventDefault() Only When Needed
+           !!!. Use currentTarget Instead of target (When Needed)     
+        </pre>
+    <script>
+    //⚠ DOM Property Method
+        btn.onclick = () => {
+        console.log("Clicked");
+        };
+
+    //✅ Best Practice: addEventListener
+        btn1.addEventListener("click", () => {
+        console.log("Clicked");
+        });
+
+    //3️⃣ Event Object (event / e)
+       btn2.addEventListener('click', (e)=>{
+         console.log(e);
+         console.log("Type :",e.type);
+         console.log("Target: ", e.target);
+         console.log("Target: ", e.currentTarget); // element with listener
+       })
+
+    // 5️⃣ Event Delegation (🔥 Interview Favorite)
+        // Instead of attaching listeners to many child elements, attach one to the parent.
+        // <ul id="list">
+        // <li>Item 1</li>
+        // <li>Item 2</li>
+        // </ul>
+
+        document.getElementById("list").addEventListener("click", (e) => {
+        if (e.target.tagName === "LI") {
+            console.log(e.target.textContent);
+        }
+        });
+        // ✔ Better performance
+        // ✔ Handles dynamically added elements
+
+    // 6️⃣ Prevent Default Behavior - Use preventDefault() Only When Needed
+        // form.addEventListener("submit", (e) => {
+        // e.preventDefault();  // stops this refresh, allowing javascript to handle the form
+        // console.log("Form submitted");
+        // });
+         //
+        function handleClick() {
+        console.log("Clicked");
+        }
+        btn4.addEventListener("click", handleClick);
+        btn4.removeEventListener("click", handleClick);
+
+        // ✅ 3. Avoid Anonymous Functions if Removing Listeners
+      //  ❌ Bad
+        btn.addEventListener("click", () => {});
+        btn.removeEventListener("click", () => {}); // ❌ won’t work
+       // ✅ Good
+        function handleClick() {
+        console.log("clicked");
+        }
+        btn.addEventListener("click", handleClick);
+        btn.removeEventListener("click", handleClick);
+
+// 8️⃣ Custom Events
+        // const myEvent = new Event("hello");
+        // element.addEventListener("hello", () => {
+        // console.log("Custom event fired!");
+        // });
+        // element.dispatchEvent(myEvent);
+
+  // 9️⃣ once, passive, capture
+        btn.addEventListener("click", () => {
+        console.log("Only once");
+        }, { once: true });
+      
+
+ // 4️⃣ Event Propagation
+        // 🔽 Bubbling (Default)
+
+        // Child → Parent → Document
+
+        // 🔼 Capturing
+
+        // Document → Parent → Child
+
+        parent.addEventListener("click", () => {
+        console.log("Parent");
+        }, true); // capture
+
+    </script>
+</body>
+</html>

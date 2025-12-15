@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+</head>
+<body>
+    <h2>OBJECT in JavaScript</h2>
+    <ul>
+        <li>An object is a collection of key–value pairs.</li>
+        <li>Accessing object values : in 2 ways</li>
+        <li>dot(.) notation and bracket [] notation</li>
+
+        <li>Adding value to the Object :</li>
+            user.city = "Bangalore";
+    </ul>
+    <pre> 1. Creating Objects : Object Literal (most common)
+           const obj = { a: 10, b: 20 };
+    </pre>
+    <pre> Using new Object()
+        const obj = new Object();
+        obj.a = 10;
+        obj.b = 20;
+    </pre>
+
+    <pre>
+        Constructor Function :-
+            function Person(name, age) {
+            this.name = name;
+            this.age = age;
+            }
+            const p1 = new Person("Ram", 20);
+
+        ✔ ES6 Class :-
+            class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+             } }
+            const p1 = new Person("Ram", 20);
+    </pre>
+
+    <pre>
+        11. Freeze & Seal
+            ❄ Object.freeze() (no change allowed)
+            Object.freeze(person);
+
+            🔒 Object.seal() (update only, no add/delete)
+            Object.seal(person);
+    </pre>
+
+    <pre> Convert Object → Array
+        Object.entries(person)   // [['name','Ram'], ['age',20]...]
+        Object.keys(person)      // ['name','age']
+        Object.values(person)    // ['Ram', 20]
+
+       1. Object literal
+       2. Accessing values
+       3. Object methods -> function is inside an object, it is called a method.
+       4. this keyword
+       5. Object.assign-> Used to copy properties from one or more objects into another.
+          Object.keys -> Returns an array of all keys in the object.
+        Object.values -> Returns an array of all values in the object.
+        Object.entries -> Returns an array of key–value pairs (each pair inside its own array).
+
+        Object.keys(obj)	array of keys	["id","name"]
+        Object.values(obj)	array of values	[1,"Ram"]
+        Object.entries(obj)	array of [key,value] pairs	[["id",1]]
+        Object.assign(target, src)	merged object	{...}
+
+    </pre>
+
+    <pre>
+    1. Ways to create an object?
+
+        Object literal
+        new Object()
+        Function constructor
+        Class
+        Object.create()
+
+    2. How to clone an object?
+
+        Object.assign({}, obj)
+        or
+        { ...obj }
+
+    3. What is shallow copy vs deep copy?
+
+        Shallow copy copies references, deep copy copies nested objects too.
+         ✅ Shallow Copy => A shallow copy copies the top-level values, but if the object contains nested objects/arrays, only the reference is copied.
+
+        ➡ Meaning:
+        If you change a nested value in the copied object,
+        the original also changes ❗
+
+        Example (Shallow Copy)
+        const person = {
+        name: "Ram",
+        address: { city: "Hyderabad" }
+        };
+
+        const copy = { ...person }; // shallow copy
+        copy.address.city = "Delhi";
+        console.log(person.address.city); // ❗ "Delhi" (original changed)
+
+        ✅ Deep Copy => A deep copy creates a fully independent clone of the object.
+        All nested objects/arrays are also duplicated.
+
+        ➡ Meaning:
+        Changing anything in the copied object
+        does NOT affect the original ✔
+
+        Example (Deep Copy)
+        const person = {
+        name: "Ram",
+        address: { city: "Hyderabad" }
+        };
+
+        const deepCopy = JSON.parse(JSON.stringify(person));
+        deepCopy.address.city = "Delhi";
+        console.log(person.address.city); // ✔ "Hyderabad" (original safe)
+
+       ways to Create Shallow Copy Objects:
+        const copy = { ...obj };
+        const copy = Object.assign({}, obj);
+
+    4.   13. How to loop through an object?
+
+    for…in
+    Object.keys().forEach
+    Object.entries() with for…of
+
+    4. Difference between for…in and for…of?
+    for…in → object keys
+    for…of → iterable values (arrays, strings)
+
+    5. How to freeze an object?
+    Object.freeze(obj)
+
+    6. How to prevent adding new properties?
+    Object.seal(obj)
+
+    7. What is prototypal inheritance?
+    Objects inherit properties from prototype.
+
+    8. Difference between Object.create() and Object.assign()?
+    create → makes new object with prototype
+    assign → copies properties
+
+    9. What happens if you access a missing key?
+    Returns undefined.
+
+    10. How to check if a key exists in an object?
+    "key" in obj
+    obj.hasOwnProperty("key")
+    Object.keys(obj).includes("key") 
+    </pre>
+    <script>
+    // 1. using Object Literals : ante {} lo key ,value pairs lo object ni create    
+        let user = {
+            name:"Malathi",
+            course: "Javascript",
+            company: "Infosys"
+        }
+        // [] and . notations
+        console.log(user.company);
+        console.log(user["name"]);
+
+        // new value ni add cheyadam
+        user.city = "Bangalore";
+        console.log(user);
+
+        // value ni replace ki
+        user.course = "React";
+        // user[course] = "React" => another way []notation
+        console.log(user);
+
+    //2. using new operator object constructor
+        let movie1 = new Object();
+        movie1.hero = "NTR and Ramcharan";
+        console.log(movie1);
+     
+    //3. new operator with constructor function    
+       // step1: create a constructor function
+        function person(name, age, place){
+             this.name = name;
+             this.age = age;
+             this.place = place;
+        }
+
+        // step2: create a object with constructor function call
+        let person1 = new person("Jayanthi", "48", "Madhavaram");
+        let person2 = new person("Tanmai", "6", "Upparapalli");
+        console.log(person1);
+        console.log(person2);
+        person1.mobile = 9642615185;   // new value ni adding ki
+        console.log(person1);
+
+    // 4. object create method
+        // deni laga object ni create chestunnamo adi use chesi create this method
+        let person3 = Object.create(person1);
+        console.log(person1)
+        console.log("person1:")
+        person3.name = "Malathi";
+        person3.age = 28;
+        person3.place = "Bangarupet"
+        console.log(person3);
+
+    // 5 function lo method or function call
+       function users (name, college, place){
+         this.name = name;
+         this.college = college;
+         this.place = place;
+         this.login = function(){   // Object methods -> function is inside an object, it is called a method.
+            console.log(`Hello ${name} logged in`)
+         }
+       }
+       let users2 = new users("Shankar", "Global college", "Kadapa")
+       let users3 = new users("Malathi", "Nagarjuna college", "Kadapa")
+       users2.login();
+       users3.login();
+
+     // this Keyword -> Inside an object, this refers to the object itself.
+        const car = {
+        brand: "BMW",
+        start() {
+            console.log(this.brand + " started");
+        }
+        };
+        car.start();  // BMW started   
+
+     // Object.assign() - Used to copy properties from one or more objects into another.
+       // Copy object → new object
+        const ar = { x: 1 };
+        const br = { y: 2 };
+
+        const result = Object.assign({}, ar, br);
+
+        console.log(result);  // { x: 1, y: 2 }
+        
+      // Object.keys -> Returns an array of all keys in the object.
+      const user = { id: 1, name: "Ram" };
+      console.log(Object.keys(user));  
+    // ["id", "name"]  
+
+    // Object.values
+     console.log(Object.values(user));
+        // [1, "Ram"]
+
+    // Object.entries -> Returns an array of key–value pairs (each pair inside its own array).
+      console.log(Object.entries(user));
+        /*
+        [
+        ["id", 1],
+        ["name", "Ram"]
+        ]
+        */    
+     
+    // using for-in-loop
+        for(let key in users2){
+            console.log(key, users2[key])
+        }    
+
+    // Shalow Copy
+        const person = {
+        name: "Ram",
+        address: { city: "Hyderabad" }
+        };
+
+        const copy = { ...person }; // shallow copy
+        copy.address.city = "Delhi";
+        console.log(person.address.city); // ❗ "Delhi" (original changed)
+
+    // Deep Copy
+        const person = {
+        name: "Ram",
+        address: { city: "Hyderabad" }
+        };
+
+        const deepCopy = JSON.parse(JSON.stringify(person));
+        deepCopy.address.city = "Delhi";
+        console.log(person.address.city); // ✔ "Hyderabad" (original safe)
+    
+
+        // Ways to Create Shallow Copy
+        // Objects:
+        const copy = { ...obj };
+        const copy = Object.assign({}, obj);
+
+        // Arrays:
+        const copy = [...arr];
+        const copy = arr.slice();
+// ----------- coding Practice----------------
+
+        // Count character frequency in a string - how many characters repeated a letter b, a, n
+        let str = "banana";
+        let count = {};
+
+        for (let ch of str) {
+            count[ch] = (count[ch] || 0) + 1;
+        }
+        console.log(count);
+
+        // 3️⃣ Convert object keys into array
+          let obj = {a:1, b:2};
+         console.log(Object.keys(obj)); // o/p (2) ['a', 'b']
+
+        // Convert object values into array
+         console.log(Object.values(obj)); 
+
+        // Convert object into array of pairs
+         console.log(Object.entries(obj)); 
+
+        // Merge two objects
+        let a = {name:"Ram"};
+        let b = {age:20};
+
+        let merged = {...a, ...b};
+        console.log(merged); 
+
+        // Count how many keys an object has
+        let obj1 = {a:1, b:2, c:3};
+        console.log(Object.keys(obj1).length);
+
+        // Remove keys with empty values
+        let obj2 = {name:"Ram", age:"", city:null};
+
+        for (let key in obj2) {
+            if (!obj2[key]) delete obj2[key];
+        }
+        console.log(obj2);
+
+        
+    </script>
+</body>
+</html>
