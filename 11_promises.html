@@ -6,13 +6,303 @@
     <title>Document</title>
 </head>
 <body>
-    <pre>
-        Promises
+    <h2>Promises :-</h2>
+    <p>Definition: A Promise is an object that represents a value that will be available in the future.</p>
+    <p>Big applications lo asyncrouses ga request and response continuous ga jaraguthunte manaki e
+         callback hells complex avuthayi runtime lo error vaste finding ki, so dinikosame "Priomises"
+    </p>
 
-✔ Promise states
-✔ resolve / reject
-✔ then / catch
-✔ promise chaining
+    <pre>
+        ✅1. Why Promises exist?
+
+            Some tasks take time:
+            Getting data from a server
+            Reading a file
+            Waiting for a timer
+            JavaScript does not wait.
+            Instead, it says:   “I’ll give you a promise that I’ll return the result later.”
+
+        ✅2. What is a Promise?
+            A Promise is an object that represents a future value.
+            It can be in 3 states:
+            State	            Meaning
+                pending	            still working  --> function lopala emi code lekunde pending state
+                fulfilled	        success
+                rejected	        error
     </pre>
+    <pre>
+        Promises :
+            ✔ Promise states
+            ✔ resolve / reject
+            ✔ then / catch     ----> promise return chesina value ni use chesukovali ante then and catch. 
+                                     promis fulfill or success ayinappudu a data then ki automatic ga vastadi, then lo use chesukovachu
+            ✔ promise chaining
+    </pre>
+
+    <script>
+        // ✅3. Creating a Promise
+        const myPromis = new Promise((resolve, reject) =>{
+            const success = true;
+            if(success){
+                resolve('Task Completed')
+            }else{
+                reject('Task Failed')
+            }
+        })
+        // resolve() → success
+        // reject() → error
+        
+        // ✅ 
+        //   myPromise
+        //     .then(result => {
+        //         console.log(result); // Task completed
+        //     })
+        //     .catch(error => {
+        //         console.error(error); // Task failed
+        //     });
+
+       // 5️⃣ Real example (timer)
+            function waitOneSecond() {
+             return new Promise(resolve => {
+                setTimeout(() => {
+                resolve("1 second passed");
+                }, 1000);
+            });
+            }
+            waitOneSecond().then(msg => console.log(msg));
+
+     // then and catch example
+     let p = new Promise(function(success, error){
+        let datacame= true;  // ikkada true kabatti success, false ayithe catch error chupistadi
+         if(datacame){
+            success([1,2,3,4])
+         }
+         else{
+            error('Promise not done')
+         }
+    })       
+    console.log(p);
+   // promise return chesina value ni use chesukovali ante then and catch. 
+    p.then(function(data){   //  promise fulfill or success ayinappudu a data then ki automatic ga vastadi, then lo use chesukovachu
+        console.log(data)
+    })
+    p.catch(function (errordata){  // fail ayithe catch ki vastadi
+        console.log(errordata)
+    })
+
+ ///     c-------------coding practice ----
+       // 1️⃣ Create a Promise that: Resolves with "Success" after 2 seconds   
+       let p2 = new Promise(function (resolve, reject) {
+                setTimeout(() => {
+                    resolve("Success");
+                }, 2000);
+              });
+
+            // Consume the promise
+            p2.then(result => {
+            console.log(result);
+            }).catch(error => {
+            console.log(error);
+            });
+
+
+   // 2️⃣ Promise with resolve & reject
+        // Create a function checkNumber(num):
+        // Resolve if num > 0
+        // Reject if num <= 0
+
+        function checkNumber(num){
+          return  new Promise((resolve, reject) => {
+            if(num > 0){
+                resolve('Resolve')
+            }else{
+                reject('Reject')
+            }
+          })
+        }
+        checkNumber(6)
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+
+   // 3: Consume a Promise
+      function fetchData(){
+        return new Promise((resolve, reject) => {
+            setTimeout(()=>{ 
+                resolve("Data received");
+            },1000)
+        })
+      }     
+       fetchData()
+         .then(data =>{console.log('"Success', data)})
+         .catch(error => {console.log("Error", error)})
+
+    // 4. convert callback tompromise
+        function delayDone() {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                resolve("Done");
+                }, 1000);
+            });
+         }  
+
+          delayDone()
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+
+    // 5️⃣ Promise Chaining (.then())
+      function getUser() {
+        return new Promise(resolve => {
+            setTimeout(() => resolve({ id: 1, name: "John" }), 500);
+        });
+        }
+
+        function getOrders(userId) {
+        return new Promise(resolve => {
+            setTimeout(() => resolve([101, 102]), 500);
+        });
+        }
+
+        function getOrderDetails(orderId) {
+        return new Promise(resolve => {
+            setTimeout(() => resolve({ orderId, item: "Laptop" }), 500);
+        });
+        }
+
+        // Chaining
+        getUser()
+        .then(user => {
+            console.log("User:", user);
+            return getOrders(user.id);
+        })
+        .then(orders => {
+            console.log("Orders:", orders);
+            return getOrderDetails(orders[0]);
+        })
+        .then(details => {
+            console.log("Order Details:", details);
+        })
+        .catch(err => console.log(err));
+
+     // ***  6️⃣ Same using async / await
+      async function processOrder() {
+        try {
+            const user = await getUser();
+            console.log("User:", user);
+
+            const orders = await getOrders(user.id);
+            console.log("Orders:", orders);
+
+            const details = await getOrderDetails(orders[0]);
+            console.log("Order Details:", details);
+        } catch (error) {
+            console.log(error);
+        }
+        }
+
+        processOrder();   
+        
+   // 7️⃣ Error Handling (Random Resolve / Reject)
+      function randomPromise() {
+        return new Promise((resolve, reject) => {
+            const success = Math.random() > 0.5;
+            setTimeout(() => {
+            success ? resolve("Success 🎉") : reject("Failed ❌");
+            }, 500);
+        });
+        }
+
+        // Using then/catch
+        randomPromise()
+        .then(res => console.log(res))
+        .catch(err => console.log(err));
+
+        // Using async/await
+        async function runRandom() {
+        try {
+            const res = await randomPromise();
+            console.log(res);
+        } catch (err) {
+            console.log(err);
+        }
+        }
+        runRandom();    
+        
+  // 8️⃣ Delay Function
+        function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        // Usage
+        delay(1000).then(() => console.log("Executed after 1 second"));      
+
+  // 🔟 API Simulation (Promises + async/await)
+        function getUser() {
+        return Promise.resolve("User data");
+        }
+
+        function getPosts() {
+        return Promise.resolve("Posts data");
+        }
+
+        function getComments() {
+        return Promise.resolve("Comments data");
+        }
+
+        // async/await
+        async function fetchAll() {
+        const user = await getUser();
+        const posts = await getPosts();
+        const comments = await getComments();
+
+        console.log(user, posts, comments);
+        }
+
+        fetchAll();   
+        
+  // 🔴 ADVANCED 1️⃣2️⃣ Sequential Execution
+        function task(msg, delayTime) {
+        return new Promise(resolve => {
+            setTimeout(() => {
+            console.log(msg);
+            resolve();
+            }, delayTime);
+        });
+        }
+
+        async function runSequential() {
+        await task("Task 1", 1000);
+        await task("Task 2", 1000);
+        await task("Task 3", 1000);
+        }
+
+        runSequential();  
+        
+ // 1️⃣7️⃣ Debugging
+        async function test() {
+        await setTimeout(() => console.log("Hello"), 1000);
+        }
+
+        //❌ Why wrong?
+       // setTimeout does NOT return a Promise , await only works with Promises
+
+       // ✅ Correct Version:
+        function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function test() {
+        await delay(1000);
+        console.log("Hello");
+        }
+
+test();       
+    </script>
 </body>
 </html>

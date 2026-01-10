@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <PRE>
+        OOP in JavaScript
+            🔹 Core OOP Concepts :-
+            Encapsulation
+            Abstraction
+            Inheritance
+            Polymorphism
+
+            🔹 Example using class
+            class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            greet() {
+                return `Hello, I am ${this.name}`;
+            }
+            }
+
+            class Student extends Person {
+            study() {
+                return "Studying...";
+            }
+            }
+
+            const s1 = new Student("mALATHI", 20);
+            console.log(s1.greet());
+
+            ✅ Best Practices
+
+            ✔ Use classes for reusable logic
+            ✔ Keep methods small
+            ✔ Avoid over-engineering
+            ✔ Use composition when possible
+    </PRE>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        🌐 What is the window Object?
+        👉 The window object is the global object in browsers.
+        It represents: The browser window
+
+        The global scope for JavaScript
+        Anything declared globally becomes a property of window.
+
+        console.log(window);
+
+        🟢 Global Variables & Functions
+        Global variables
+        var x = 10;
+        console.log(window.x); // 10
+
+        ⚠️ let and const do NOT attach to window    ****************
+        let y = 20;
+        console.log(window.y); // undefined
+
+     What is output?  *********************************
+        var a = 10;
+        let b = 20;
+        console.log(window.a);
+        console.log(window.b);
+
+        Output:
+        10
+        undefined
+        Global functions
+
+        
+        function greet() {
+        console.log("Hello");
+        }
+
+        window.greet(); // Hello
+
+        🟢 Window Properties
+        Property	               Meaning
+        window.innerWidth	    Viewport width
+        window.innerHeight	    Viewport height
+        window.location        	Current URL
+        window.navigator	    Browser info
+        window.screen	        Screen info
+        window.document	DOM
+        console.log(window.innerWidth);
+        console.log(window.location.href);
+
+        🟡 ---------- Window Methods ----------  🟡
+        ✔ alert()
+        window.alert("Hello!");
+
+        ✔ prompt()
+        const name = prompt("Enter name");
+
+        ✔ confirm()
+        const ok = confirm("Are you sure?");
+
+        ✔ open() & close()
+        window.open("https://google.com");
+
+        🟡 window.location (VERY IMPORTANT)
+        console.log(window.location.href);     // Full URL
+        console.log(window.location.hostname); // Domain
+
+        Redirect
+        window.location.href = "https://google.com";
+
+        🟡 window.navigator
+        console.log(navigator.userAgent);
+        console.log(navigator.onLine);
+
+
+        Used for:
+
+        Browser detection
+
+        Online/offline status
+
+        🟡 window.screen
+        console.log(screen.width);
+        console.log(screen.height);
+
+        🟢 Timers (Window methods)
+        ✔ setTimeout
+        setTimeout(() => {
+        console.log("After 1 second");
+        }, 1000);
+
+        ✔ setInterval
+        const id = setInterval(() => {
+        console.log("Every second");
+        }, 1000);
+
+        clearInterval(id);
+
+        🟠 this vs window
+        console.log(this === window); // true (browser)
+
+        Inside function
+        function test() {
+        console.log(this); // window (non-strict)
+        }
+
+        🟠 window & DOM
+        window.document.getElementById("title");
+
+
+        ➡ document is a child of window
+
+        🔴 Common Mistakes
+        ❌ Assuming window exists everywhere
+        // Node.js ❌
+        console.log(window);
+        ✔ Node uses global, not window
+
+        ❌ Polluting global scope
+        var count = 0; // Avoid
+
+
+        ✔ Use:
+
+        (() => {
+        let count = 0;
+        })();
+
+        🟢 Best Coding Practices (IMPORTANT)
+        ✅ 1. Avoid global variables
+        // ❌
+        var data = 100;
+
+        // ✅
+        const App = {
+        data: 100
+        };
+
+        ✅ 2. Don’t use window explicitly unless needed
+        alert("Hi"); // same as window.alert()
+
+        ✅ 3. Use let / const
+
+        Avoid accidental globals
+
+        ✅ 4. Check existence before using window
+        if (typeof window !== "undefined") {
+        console.log("Browser environment");
+        }
+
+        ✅ 5. Use window events properly
+        window.addEventListener("load", () => {
+        console.log("Page loaded");
+        });
+
+        🧠 Interview One-Liners
+
+        ✔ window is browser’s global object
+        ✔ All global var & functions attach to window
+        ✔ document is inside window
+        ✔ this === window in global scope
+        ✔ Not available in Node.js
+
+        🧪 Small Practice Question
+
+        What is output?
+
+        var a = 10;
+        let b = 20;
+
+        console.log(window.a);
+        console.log(window.b);
+
+
+        Output:
+
+        10
+        undefined
+    </pre>
+</body>
+</html>

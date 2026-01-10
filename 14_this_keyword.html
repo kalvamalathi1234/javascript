@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        🔑 What is this in JavaScript?
+
+        👉 this refers to the object that is currently calling the function.
+
+        ⚠️ this does NOT mean where the function is written,
+        it means how the function is called.
+    </pre>
+
+    <script>
+      //  🟢 Rule 1: this in Global Scope
+      //  In Browser
+        console.log(this); // window
+
+     // 🟢 Rule 2: this inside a Method (Object)
+        const user = {
+        name: "Malathi",
+        greet() {
+            console.log(this.name);
+        }
+        };
+        user.greet(); // Malathi   
+
+     // 🟢 Rule 3: this in a Regular Function
+        function show() {
+        console.log(this);
+        }
+        show(); // window (non-strict)   
+
+        // Strict Mode
+        "use strict";
+        function show() {
+        console.log(this);
+        }
+
+        show(); // undefined
+
+     //   🟡 Rule 4: this inside Arrow Function (VERY IMPORTANT)
+        // ➡ Arrow functions DO NOT have their own this
+        // ➡ They borrow this from surrounding scope
+
+        const obj = {
+            name: "JS",
+            arrow: () => {
+                console.log(this.name);
+            }
+        };
+        obj.arrow(); // undefined
+
+        //Why? ➡ this comes from global scope, not obj.
+
+    // -----✔ Correct usage with arrow function
+        const object = {
+        name: "JS",
+        normal() {
+            const arrow = () => {
+            console.log(this.name);
+            };
+            arrow();
+        }
+        };
+
+        object.normal(); // JS    
+
+    // 🟡 Rule 5: this in Constructor Function
+        function Person(name) {
+        this.name = name;
+        }
+        const p1 = new Person("Malathi");
+        console.log(p1.name); // Malathi
+
+      //  ✔ this → newly created object    
+
+   // 🟡 Rule 6: this in Class
+        class User {
+        constructor(name) {
+            this.name = name;
+        }
+
+        greet() {
+            console.log(this.name);
+        }
+        }
+
+        const u = new User("JS");
+        u.greet(); // JS   
+
+      // 🔴 Common Confusions (IMPORTANT)
+      //  ❌ Method lost this
+        const obj1 = {
+        name: "JS",
+        greet() {
+            console.log(this.name);
+        }
+        };
+        const fn1 = obj1.greet;
+        fn1(); // undefined
+
+
+       // ✔ Fix using bind:
+        const fn2 = obj.greet.bind(obj);
+        fn2(); // JS
+
+       // 🧪 this in Event Handlers
+       // Regular function
+        button.addEventListener("click", function () {
+        console.log(this); // button element
+        });
+
+        //Arrow function
+        button.addEventListener("click", () => {
+        console.log(this); // window
+        });
+
+    //-------------
+    //✅ 2. Use arrow functions for callbacks
+        setTimeout(() => {
+        console.log(this.name);
+        }, 1000);
+    
+        // ✅ 3. Use bind() when passing methods
+       setTimeout(user.greet.bind(user), 1000);
+
+    //    🧠 Interview One-Line Rules
+
+    //     ✔ this depends on function call
+    //     ✔ Arrow functions don’t have this
+    //     ✔ call/apply/bind control this
+    //     ✔ new creates new this
+    //     ✔ Losing reference loses this
+
+    //🧪 Quick Practice Question
+
+        const obj3 = {
+        name: "JS",
+        greet() {
+            setTimeout(function () {
+            console.log(this.name);
+            }, 1000);
+        }
+        };
+        obj3.greet();
+        Answer: undefined
+
+       // ✔ Fix:
+        setTimeout(() => console.log(this.name), 1000);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 1st Welcome,Register, Login and Thank you without using HigherOrder function -> Asyncronous code
+        // not able to follow the order here  based on delay seconds 1000, 2000, 3000 will execute the code
+        console.log('Welcome');
+        const Register = () => {
+           setTimeout(()=>{
+             console.log('Please Register')
+           }, 2000)
+        }
+        const Login = () =>{
+           setTimeout(()=>{
+             console.log('Please Login')
+           }, 1000)
+        }
+        const ThankYou= () =>{
+           setTimeout(()=>{
+             console.log('Thank you')
+           }, 1000)
+        }
+        Register()
+        Login()
+        ThankYou()
+
+        //  1st Welcome,Register, Login and Thank you with using HigherOrder function -> resolve thiosorderformate isuue
+        
+        const Registers = (apple) => {
+           setTimeout(()=>{
+            console.log('Please Register...');
+            apple()
+           },3000)
+        }
+        const Logins = (mango) =>{
+             setTimeout(()=>{
+                console.log('Please Login...');
+                mango()
+            },2000)
+        }
+        const ThankYous = () => {
+            setTimeout(()=>{
+                console.log('Thank You....')
+            }, 1000)
+        }
+        Registers(function(){
+            Logins(function(){
+                ThankYous()
+            })
+        })
+
+        // ila Higher orders tho Asyncronous ni handle cheyochu
+        //Note :  ikkada oka activity anedi fulfill ayithene inkoka position loki ravali, 
+
+           // ----------- callback hell ------------
+     // ide oka function lopala inko function, a function lopala inko function call is called call back hell        
+    // Registers(function(){
+    //         Logins(function(){
+    //             ThankYous()
+    //         })
+    //     })
+    </script>
+</body>
+</html>

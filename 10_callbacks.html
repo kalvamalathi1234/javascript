@@ -6,6 +6,28 @@
     <title>Callbacks</title>
 </head>
 <body>
+    <h2>Callback Function:-  </h2>
+    <p> A callback is a function passed as an argument to another function,
+         which is executed later, usually after some task finishes.</p>
+     <pre>Simple definition:
+                       “I’ll call you back when I’m done.”
+      </p>
+    <pre>
+        ✅ Why Do We Need Callbacks?
+        JavaScript is single-threaded(runs one instruction at a time, but slow, good) and non-blocking.
+
+        Callbacks allow JS to:
+        Handle async tasks
+        Avoid freezing the program
+        Execute code after something completes
+
+        Examples of async tasks:
+        API calls
+        Timers
+        Event handling
+        File reading
+    </pre>
+
     <pre>
         What are callbacks :-
             ✔ Callback hell
@@ -14,5 +36,219 @@
             ✔ filter / map callback
             ✔ Event callback
     </pre>
+
+    <pre>
+        ✅ setTimeout + Callback Example ->  setTimeout is a built-in async function
+      </pre>
+
+    <pre>
+        Callback Hell (Pyramid of Doom 😱) :- Callback hell happens when callbacks are nested inside callbacks,
+         making code:
+            Hard to read
+            Hard to debug
+            Hard to maintain
+      </pre>
+
+      <pre>
+       Callback Hell:- 👀 Looks like a pyramid
+          Why it's bad:
+            Deep nesting
+            Error handling becomes messy
+            Code readability suffers
+            ✅ Solution later: Promises, Async/Await
+      </pre>
+
+      <pre>
+       ✅ forEach Callback -> forEach runs a callback function for each array element.
+      const numbers = [1, 2, 3, 4];
+
+      numbers.forEach(function (num) {
+        console.log(num);
+      });
+
+      // Arrow function version:
+        numbers.forEach(num => console.log(num));
+
+      Note: map, filter, reduce etc HigherOrder functions ye, so vati lopala function ye rayali
+      arr.map(9);  ---> ila iste will get error , we need to pass the function instead of 9
+          
+      ✅ map Callback -> map transforms each element and returns a new array.    
+          const number = [1, 2, 3];
+          const doubled = number.map(function (num) {
+            return num * 2;
+          });
+          console.log(doubled); // [2, 4, 6]
+        📌 map does not change original array
+        
+
+      ✅ filter Callback -> filter returns elements that match a condition.
+
+          const nums = [1, 2, 3, 4, 5];
+
+          const evenNumbers = nums.filter(function (num) {
+            return num % 2 === 0;
+          });
+       console.log(evenNumbers); // [2, 4]
+    📌 Callback must return true or false  
+
+      ✅ Event Callback (Very Important 🔥):-
+                Event callbacks run when a user interacts with something.
+
+        Example (Button Click):
+        <button id="btn">Click Me</button>
+        document.getElementById("btn").addEventListener("click", function () {
+          console.log("Button clicked!");
+        });
+       ➡ Function runs only when the event happens 
+      </pre>
+
+
+    <script>
+// 
+      function greet(name,callback){
+        console.log(`Hello ${name}`);
+        callback()
+      }
+      function sayBye(){
+        console.log("Good Byee!!")
+      }
+      greet("Malathi", sayBye)  // sayBye is a callback function.
+
+//1. ❌ Bad callback(anonymous, hard to debug):
+
+      setTimeout(() => {
+        console.log("Task done");
+      }, 1000);
+
+      //✅ Good way to write callbacks(named, readable):
+      function onTaskComplete() {
+        console.log("Task done");
+      }
+      setTimeout(onTaskComplete, 1000);
+
+// 2. setTimeout + callbacks
+      function showMessage(){
+            console.log('Hello delay after 2 seconds')
+        }
+      let  callback = setTimeout(showMessage, 2000 )
+      console.log(callback);
+
+      // 
+      function first(test){
+        test();
+        console.log('Thnis is first function')
+      }
+      function second(){
+        console.log('This is second function')
+      }
+      first(second)
+
+   //
+      function add(a,b){
+        console.log(a+b)
+      }
+      function product(a,b){
+        console.log(a*b)
+      }
+      function calculator(val1, val2, operator){
+        operator(val1, val2)
+      }
+      calculator(4,5, add) // calculator is a higheroreder function(map, filter, callback, reduce, find etc)
+      //   menas function inside another function
+        calculator(3,6, product);
+
+   // Callback hell --------------------
+   // 2. Avoid Deep Nesting (Prevent Callback Hell)
+     // ❌ Bad (nested callbacks):
+    setTimeout(()=>{
+      console.log("Step 1");
+        setTimeout(()=>{
+            console.log("Step 2");
+              setTimeout(() => {
+                console.log('Step 3')
+              });
+         },1000 )
+    }, 1000)  
+
+    //  ✅ Good (flatten callbacks):
+      const Registers = (apple) => {
+           setTimeout(()=>{
+            console.log('Please Register...');
+            apple()
+           },3000)
+        }
+        const Logins = (mango) =>{
+             setTimeout(()=>{
+                console.log('Please Login...');
+                mango()
+            },2000)
+        }
+        const ThankYous = () => {
+            setTimeout(()=>{
+                console.log('Thank You....')
+            }, 2000)
+        }
+      
+         // ✅ Good  Start execution  in best way
+        Registers(handleRegister);
+
+        function handleRegister() {
+          Logins(handleLogin);
+        }
+
+        function handleLogin() {
+          ThankYous();
+        }
+
+        // ❌ Bad => callback hell some conusion here
+        Registers(function(){
+            Logins(function(){
+                ThankYous()
+            })
+        })
+        // ide callback hell :- ila Registers functionlopala inko function Login,andulo inko function ThankYous 
+        // dinine callback hell antam
+  
+// 👀 Looks like a pyramid
+      // Why it's bad:
+      // Deep nesting
+      // Error handling becomes messy
+      // Code readability suffers
+      // ✅ Solution later: Promises, Async/Await
+
+// ✅ forEach Callback -> forEach runs a callback function for each array element.
+      const numbers = [1, 2, 3, 4];
+
+      numbers.forEach(function (num) {
+        console.log(num);
+      });
+
+      // Arrow function version:
+        numbers.forEach(num => console.log(num));
+
+// Note: map, filter, reduce etc HigherOrder functions ye, so vati lopala function ye rayali
+    // arr.map(9);  ---> ila iste will get error , we need to pass the function instead of 9
+    
+// map Callback -> map transforms each element and returns a new array.    
+    const number = [1, 2, 3];
+    const doubled = number.map(function (num) {
+      return num * 2;
+    });
+    console.log(doubled); // [2, 4, 6]
+  // 📌 map does not change original array
+  
+
+// ✅ filter Callback -> filter returns elements that match a condition.
+
+    const nums = [1, 2, 3, 4, 5];
+
+    const evenNumbers = nums.filter(function (num) {
+      return num % 2 === 0;
+    });
+    console.log(evenNumbers); // [2, 4]
+// 📌 Callback must return true or false  
+
+
+    </script>
 </body>
-</html>
+</html

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        ES6+ Concepts :-
+            ✔ Template literals
+            ✔ Destructuring
+            ✔ Spread & Rest
+            ✔ Default params
+            ✔ Optional chaining
+            ✔ Modules (import/export)
+
+
+            🚀 What is ES6?
+            ES6 (ECMAScript 2015) is a major update to JavaScript that introduced
+             modern syntax and powerful features to write cleaner, shorter, and safer code.
+
+            🟢 1. let and const
+            let → block-scoped, re-assignable
+            let count = 10;
+            count = 20;
+
+            const → block-scoped, not re-assignable
+            const PI = 3.14;
+
+
+            ⚠️ Objects/arrays can still be modified  *************
+
+            const user = { name: "JS" };
+            user.name = "ES6"; // ✅
+
+            🟢 2. Arrow Functions (=>)
+            Shorter syntax & lexical this.
+            const add = (a, b) => a + b;
+
+            Arrow functions do NOT have their own this.
+            ✔ Best for callbacks
+            ❌ Avoid as object methods
+
+            🟢 3. Template Literals  ->  Use backticks `
+            const name = "Malathi";
+            console.log(`Hello ${name}`);
+            ✔ Supports multi-line strings
+
+            🟢 4. Default Parameters
+            function greet(name = "Guest") {
+            console.log(name);
+            }
+            greet(); // Guest
+
+            🟢 5. Destructuring
+            🔹 What is Destructuring?
+            👉 Destructuring allows you to extract values from arrays or
+                objects and assign them to variables in one line.
+            Object destructuring
+            const user = { name: "JS", age: 25 };
+            const { name, age } = user;
+
+            Array destructuring
+            const nums = [10, 20];
+            const [a, b] = nums;
+
+            🟢 6. Spread Operator (...)
+            🔹 What is Spread Operator (...)?
+            👉 The spread operator (...) is used to expand (spread) elements of an array, object, or iterable into individual values.
+                It helps you:
+                ✔ copy data
+                ✔ merge data
+                ✔ avoid mutation
+                ✔ write clean code
+            Copy array :--
+            const a = [1, 2];
+            const b = [...a];
+
+            Merge arrays
+            const c = [...a, 3, 4];
+
+            Copy object
+            const obj = { x: 1 };
+            const copy = { ...obj };
+
+            🟢 7. Rest Parameters
+            🔹 What are Rest Parameters?
+            👉 Rest parameters (...args) allow a function to accept an unlimited number of arguments
+             and collect them into an array.
+            They are mainly used when:
+            ✔ You don’t know how many arguments will be passed
+            ✔ You want flexible, clean functions
+            
+            function sum(...nums) {
+            return nums.reduce((a, b) => a + b);
+            }
+            sum(1, 2, 3);
+
+            🟢 8. Enhanced Object Literals
+            const name = "JS";
+
+            const user = {
+            name,
+            greet() {
+                console.log("Hello");
+            }
+            };
+
+            🟢 9. Classes
+            class Person {
+            constructor(name) {
+                this.name = name;
+            }
+
+            greet() {
+                console.log(this.name);
+            }
+            }
+            const p = new Person("Malathi");
+
+            🟢 1️⃣0️⃣ Modules (Import / Export)
+            Export
+            export const x = 10;
+
+            Import
+            import { x } from "./file.js";
+
+            🟢 1️⃣1️⃣ Promises
+            const promise = new Promise((resolve, reject) => {
+            resolve("Success");
+            });
+
+            promise.then(console.log);
+
+            🟢 1️⃣2️⃣ Map & Set
+            Map
+            const map = new Map();
+            map.set("a", 1);
+
+            Set
+            const set = new Set([1, 2, 2, 3]); // unique values
+
+            🟢 1️⃣3️⃣ for...of
+            const arr = [1, 2, 3];
+
+            for (const val of arr) {
+            console.log(val);
+            }
+
+            🟢 1️⃣4️⃣ Symbols
+            const id = Symbol("id");
+
+
+            Used for unique property keys.
+
+            🟢 1️⃣5️⃣ Object.assign()
+            const a = { x: 1 };
+            const b = { y: 2 };
+
+            const c = Object.assign({}, a, b);
+
+            🔴 Common ES6 Mistakes
+            ❌ Using var
+            var x = 10; // avoid
+
+
+            ✔ Use let / const
+
+            ❌ Arrow function as method
+            const obj = {
+            name: "JS",
+            greet: () => console.log(this.name) // ❌
+            };
+
+            🟢 ES6 Best Practices
+
+            ✅ Use const by default
+            ✅ Use arrow functions for callbacks
+            ✅ Destructure function parameters
+            ✅ Prefer for...of over for
+            ✅ Use modules instead of global scope
+
+            🧠 Interview One-Liners
+
+            ✔ ES6 = ECMAScript 2015
+            ✔ let & const are block-scoped
+            ✔ Arrow functions have lexical this
+            ✔ Spread copies data
+            ✔ Promises handle async code
+
+            🧪 Quick Practice Question
+
+            What is output?
+            const a = [1, 2, 3];
+            const b = [...a];
+            b.push(4);
+            console.log(a, b);
+
+
+            Output:
+            [1, 2, 3] [1, 2, 3, 4]
+    </pre>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Object</title>
+</head>
+<body>
+    <h2>What is the Math Object?</h2>
+    <p>Math is a built-in JavaScript object that provides mathematical constants and functions.</p>
+
+    <pre>
+        It is NOT a constructor :- new Math(); // ❌ Error
+        🔹 Use it directly :-
+            Math.PI
+            Math.sqrt(16)
+
+         🔹 Rounding Methods (VERY IMPORTANT)
+            1️ Math.round() 
+            2. Math.floor() - always rounded down
+            3. Math.ceil() - always rounded Up
+            4. Math.trunc() - Removes decimal part
+            5. Power & Root - Math.pow(2,3)  // 8
+            6. Square root - Math.sqrt(25)  // 5
+            7. Cube root - Math.cbrt()
+    </pre>
+    <script>
+  // 1. Rouding Methods
+      Math.round(4.5); // 5
+      Math.round(4.4); // 4
+    
+   // 2. Math.floor - Always rounds down
+      console.log(Math.floor(4.9)); // 4   
+
+   //3. Math.ceil() - rounded Up
+      console.log(Math.ceil(4.2))  // 5
+
+   //4. Math.trunc()
+    Math.trunc(4.9);  // 4
+    Math.trunc(-4.9); // -4   
+
+    // 5.Math.pow()
+    console.log(Math.pow(5,3))  // 125
+
+    // 6. MAth.sqrt()
+    console.log(Math.sqrt(25));
+
+    // 7. Math.cbrt()
+    console.log(Math.cbrt(27)) // 3
+
+    //✔ Random number (1–10)
+  console.log(Math.floor(Math.random() * 10) + 1)
+
+  // (5 to 20) min max lo random
+    function random(min, max){
+        return Math.floor(Math.random() * (min- max + 1) + min )
+    }
+    console.log(random(10,25))
+
+    Math.random()
+// Returns a random decimal number
+// Range: 0 (inclusive) to 1 (exclusive)
+// Example: 0.123, 0.76, 0.999
+    </script>
+</body>
+</html>
